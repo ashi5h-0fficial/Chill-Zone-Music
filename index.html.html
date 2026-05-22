@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Chill Zone — Music Streaming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#ff4d6d;--gold:#ffd166;--teal:#06d6a0;--indigo:#7b2ff7;
+  --bg:#0a080f;--bg2:#100d18;--bg3:#16121f;--card:#130f1c;
+  --text:#f0ecfa;--muted:#5e566e;--border:#1e1830;
+  --pill-on:rgba(255,77,109,0.12);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4}
+.ambient{position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(100px);opacity:0.12}
+.amb1{width:600px;height:600px;background:var(--rose);top:-200px;left:-100px;animation:drift1 18s ease-in-out infinite}
+.amb2{width:500px;height:500px;background:var(--indigo);bottom:-150px;right:-100px;animation:drift2 22s ease-in-out infinite}
+.amb3{width:350px;height:350px;background:var(--teal);top:40%;left:50%;animation:drift3 15s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-60px)}}
+@keyframes drift3{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(calc(-50% + 80px),calc(-50% - 40px))}}
+header{position:sticky;top:0;z-index:200;background:rgba(10,8,15,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0.7rem 2rem;display:flex;align-items:center;gap:1rem}
+.logo{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:0.4rem}
+.logo-icon{font-size:1.4rem;-webkit-text-fill-color:initial}
+.hdr-search{display:flex;align-items:center;gap:0.5rem;flex:1;max-width:460px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:999px;padding:0 1rem;transition:border-color 0.2s}
+.hdr-search:focus-within{border-color:rgba(255,77,109,0.4)}
+.hdr-search i{color:var(--muted);font-size:0.95rem;flex-shrink:0}
+.hdr-search input{background:none;border:none;outline:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.86rem;padding:0.6rem 0;width:100%}
+.hdr-search input::placeholder{color:var(--muted)}
+.hdr-nav{display:flex;gap:1.5rem;align-items:center;margin-left:auto;flex-shrink:0}
+.hdr-nav a{color:var(--muted);text-decoration:none;font-size:0.8rem;font-weight:500;transition:color 0.15s;white-space:nowrap}
+.hdr-nav a:hover,.hdr-nav a.on{color:var(--rose)}
+.hero{position:relative;overflow:hidden;padding:3.5rem 2rem 2.5rem;z-index:1}
+.hero-inner{max-width:620px;position:relative;z-index:1}
+.hero-eyebrow{font-size:0.62rem;letter-spacing:4px;color:var(--rose);text-transform:uppercase;margin-bottom:0.75rem;font-weight:600;display:flex;align-items:center;gap:0.4rem}
+.hero-eyebrow::before{content:'';width:28px;height:2px;background:var(--rose);border-radius:2px}
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,6vw,4.8rem);font-weight:800;line-height:0.92;color:var(--text);margin-bottom:0.9rem;letter-spacing:-2px}
+.hero-h1 em{font-style:normal;background:linear-gradient(135deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:0.95rem;color:var(--muted);line-height:1.7;margin-bottom:2rem;max-width:480px}
+.hero-cats{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:2.25rem}
+.hcat{display:flex;align-items:center;gap:0.4rem;padding:0.45rem 1rem;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,0.03);font-size:0.76rem;color:var(--muted);font-weight:500}
+.hcat.rose{border-color:rgba(255,77,109,0.3);color:var(--rose);background:rgba(255,77,109,0.06)}
+.hcat.gold{border-color:rgba(255,209,102,0.3);color:var(--gold);background:rgba(255,209,102,0.06)}
+.hcat.teal{border-color:rgba(6,214,160,0.3);color:var(--teal);background:rgba(6,214,160,0.06)}
+.hcat.indigo{border-color:rgba(123,47,247,0.3);color:#a370ff;background:rgba(123,47,247,0.06)}
+.hcat.pink{border-color:rgba(255,150,200,0.3);color:#ffaad4;background:rgba(255,150,200,0.06)}
+.search-big{display:flex;align-items:center;max-width:540px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,77,109,0.25);border-radius:14px;overflow:hidden;transition:border-color 0.2s}
+.search-big:focus-within{border-color:rgba(255,77,109,0.5)}
+.search-big input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.96rem;padding:1rem 1.25rem}
+.search-big input::placeholder{color:var(--muted)}
+.search-big button{background:linear-gradient(135deg,var(--rose),#c2185b);border:none;color:#fff;padding:1rem 1.5rem;cursor:pointer;font-size:0.85rem;font-family:'Syne',sans-serif;font-weight:700;display:flex;align-items:center;gap:0.4rem;transition:opacity 0.15s;white-space:nowrap}
+.search-big button:hover{opacity:0.85}
+.filters-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0.65rem 2rem;display:flex;align-items:center;gap:0.45rem;overflow-x:auto;scrollbar-width:none;position:relative;z-index:1}
+.filters-bar::-webkit-scrollbar{display:none}
+.flbl{font-size:0.6rem;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase;white-space:nowrap;flex-shrink:0;margin-right:0.35rem;font-weight:600}
+.pill{padding:0.36rem 0.9rem;border-radius:999px;font-size:0.74rem;font-weight:500;border:1px solid var(--border);background:var(--bg3);color:var(--muted);cursor:pointer;transition:all 0.18s;white-space:nowrap;flex-shrink:0}
+.pill.on{background:var(--pill-on);border-color:var(--rose);color:var(--rose)}
+.pill:hover:not(.on){border-color:var(--muted);color:var(--text)}
+.tabs-row{display:flex;border-bottom:1px solid var(--border);position:relative;z-index:1}
+.stab{padding:0.75rem 1.25rem;font-size:0.82rem;font-weight:600;font-family:'Syne',sans-serif;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.15s;display:flex;align-items:center;gap:0.4rem}
+.stab.on{color:var(--rose);border-bottom-color:var(--rose)}
+.stab:hover:not(.on){color:var(--text)}
+main{max-width:1440px;margin:0 auto;padding:0 2rem 6rem;position:relative;z-index:1}
+.sec{margin-top:2rem}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
+.sec-title{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:700;letter-spacing:-0.5px;display:flex;align-items:center;gap:0.6rem}
+.sbadge{font-size:0.55rem;letter-spacing:2px;color:var(--rose);font-family:'DM Sans',sans-serif;font-weight:700;padding:0.16rem 0.5rem;border:1px solid rgba(255,77,109,0.28);border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+.card{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:all 0.22s;position:relative}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,77,109,0.3);box-shadow:0 14px 40px rgba(0,0,0,0.55)}
+.card-img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--bg3)}
+.card-iph{width:100%;aspect-ratio:1/1;background:linear-gradient(135deg,#1a1126,#100d18);display:flex;align-items:center;justify-content:center;font-size:2.8rem}
+.card-hover{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,15,0.96) 0%,rgba(10,8,15,0.5) 55%,transparent 100%);opacity:0;transition:opacity 0.22s;display:flex;flex-direction:column;justify-content:flex-end;padding:0.7rem}
+.card:hover .card-hover{opacity:1}
+.cbtn{display:flex;align-items:center;justify-content:center;gap:0.35rem;border:none;border-radius:9px;padding:0.46rem;font-size:0.74rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;width:100%;margin-bottom:0.3rem;transition:all 0.15s}
+.cbtn-play{background:linear-gradient(135deg,var(--rose),#c2185b);color:#fff}
+.cbtn-play:hover{opacity:0.88}
+.cbtn-more{background:rgba(255,255,255,0.1);color:var(--text)}
+.cbtn-more:hover{background:rgba(255,255,255,0.18)}
+.card-body{padding:0.6rem 0.75rem 0.75rem}
+.card-title{font-size:0.8rem;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:0.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-meta{display:flex;align-items:center;justify-content:space-between}
+.card-yr{font-size:0.66rem;color:var(--muted)}
+.card-rat{font-size:0.68rem;color:var(--gold)}
+.cbadge{position:absolute;top:0.4rem;left:0.4rem;font-size:0.54rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:0.15rem 0.4rem;border-radius:4px}
+.cb-bw{background:rgba(255,77,109,0.85);color:#fff}
+.cb-hw{background:rgba(6,214,160,0.85);color:#000}
+.cb-bj{background:rgba(255,180,0,0.9);color:#000}
+.cb-pj{background:rgba(123,47,247,0.85);color:#fff}
+.cb-dv{background:rgba(255,150,60,0.9);color:#000}
+.cb-al{background:rgba(80,80,255,0.85);color:#fff}
+.loader{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5rem 2rem;gap:1rem}
+.ldots{display:flex;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--rose);animation:bop 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s;background:var(--gold)}.dot:nth-child(3){animation-delay:.4s;background:var(--teal)}
+@keyframes bop{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}
+.loader p{color:var(--muted);font-size:0.86rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:500;display:none;overflow-y:auto;padding:2rem 1rem 5rem;backdrop-filter:blur(6px)}
+.overlay.open{display:block}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:20px;max-width:820px;width:100%;margin:0 auto;position:relative;overflow:hidden}
+.mbk-wrap{position:relative}
+.mbk{width:100%;height:240px;object-fit:cover;object-position:center;display:block;background:var(--bg3)}
+.mbk-ph{width:100%;height:240px;background:linear-gradient(135deg,#1a1126,#100d18);display:flex;align-items:center;justify-content:center;font-size:4rem}
+.mbk-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,8,15,0.1) 0%,rgba(16,13,24,1) 100%)}
+.mposter{position:absolute;bottom:-42px;left:1.5rem;width:100px;border-radius:12px;border:3px solid var(--bg2);box-shadow:0 8px 28px rgba(0,0,0,0.7);aspect-ratio:1/1;object-fit:cover}
+.mclose{position:absolute;top:1rem;right:1rem;background:rgba(0,0,0,0.55);border:1px solid rgba(255,255,255,0.1);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;z-index:10;transition:all 0.15s}
+.mclose:hover{background:rgba(255,77,109,0.4)}
+.mbody{padding:3.75rem 1.75rem 1.75rem}
+.mtitle{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;letter-spacing:-1px;margin-bottom:0.2rem;line-height:1.05}
+.morigin{font-size:0.72rem;color:var(--rose);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:0.75rem}
+.mtags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem}
+.tag{font-size:0.67rem;padding:0.2rem 0.58rem;border-radius:6px;background:var(--bg3);border:1px solid var(--border);color:var(--muted)}
+.moverview{font-size:0.86rem;line-height:1.78;color:#8d82a0;margin-bottom:1.4rem}
+.msec-title{font-size:0.68rem;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:0.65rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);font-family:'Syne',sans-serif}
+.player-wrap{border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-bottom:0.75rem;background:#000}
+.player-wrap iframe{width:100%;height:340px;border:none;display:block}
+.player-top-bar{display:flex;align-items:center;justify-content:space-between;padding:0.5rem 0.85rem;background:var(--bg3);border-bottom:1px solid var(--border);font-size:0.73rem;color:var(--muted)}
+.player-top-bar span{color:var(--rose);font-weight:600}
+
+/* AUDIO PLAYER AREA */
+.audio-zone{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin-bottom:0.75rem}
+.audio-loading{text-align:center;padding:1.5rem;color:var(--muted);font-size:0.82rem}
+.audio-track{display:flex;align-items:center;gap:0.75rem;padding:0.65rem 0.85rem;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.02);margin-bottom:0.5rem;cursor:pointer;transition:all 0.15s}
+.audio-track:hover{background:rgba(255,77,109,0.06);border-color:rgba(255,77,109,0.2)}
+.audio-track.playing{background:rgba(255,77,109,0.1);border-color:var(--rose)}
+.at-img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--bg);flex-shrink:0}
+.at-info{flex:1;min-width:0}
+.at-title{font-size:0.8rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.at-artist{font-size:0.67rem;color:var(--muted);margin-top:0.1rem}
+.at-dur{font-size:0.67rem;color:var(--muted);flex-shrink:0}
+.at-src{font-size:0.58rem;font-weight:700;padding:0.12rem 0.35rem;border-radius:4px;flex-shrink:0}
+.at-src.jiosaavn{background:rgba(255,165,0,0.15);color:#ffb347}
+.at-src.deezer{background:rgba(162,98,219,0.15);color:#a262db}
+.at-src.lastfm{background:rgba(255,77,77,0.15);color:#ff4d4d}
+.at-src.yt{background:rgba(255,0,0,0.12);color:#ff4444}
+.mini-audio{width:100%;margin-top:0.5rem;height:36px;filter:invert(0.85) hue-rotate(280deg)}
+.api-status{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.85rem}
+.api-dot{display:flex;align-items:center;gap:0.3rem;font-size:0.65rem;color:var(--muted);padding:0.2rem 0.55rem;border-radius:6px;background:var(--bg3);border:1px solid var(--border)}
+.api-dot.ok{color:var(--teal);border-color:rgba(6,214,160,0.25)}
+.api-dot.fail{color:#ff6b6b;border-color:rgba(255,107,107,0.25)}
+.api-dot.checking{color:var(--gold);border-color:rgba(255,209,102,0.25)}
+.api-dot::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+/* SOURCE GRID */
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;margin-bottom:1rem}
+.src-card{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:0.7rem 0.9rem;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:0.6rem;text-decoration:none}
+.src-card:hover{border-color:rgba(255,77,109,0.3);background:rgba(255,77,109,0.04)}
+.src-card.active-src{border-color:var(--rose);background:rgba(255,77,109,0.08)}
+.src-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.src-info{flex:1;min-width:0}
+.src-name{font-size:0.8rem;font-weight:600;color:var(--text);margin-bottom:0.08rem}
+.src-meta{font-size:0.63rem;color:var(--muted)}
+.src-badge{font-size:0.56rem;font-weight:700;padding:0.13rem 0.38rem;border-radius:4px;margin-left:auto;flex-shrink:0}
+.sb-yt{background:rgba(255,77,109,0.15);color:var(--rose)}
+.sb-sc{background:rgba(255,165,0,0.15);color:#ffb347}
+.sb-fm{background:rgba(6,214,160,0.15);color:var(--teal)}
+.sb-sp{background:rgba(30,215,96,0.15);color:#1ed760}
+.sb-jio{background:rgba(255,165,0,0.15);color:#ffa500}
+.sb-dz{background:rgba(162,98,219,0.15);color:#a262db}
+.sb-pv{background:rgba(6,214,160,0.15);color:var(--teal)}
+
+/* PLAYER CHOOSER */
+.player-chooser{margin-bottom:1rem}
+.pc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem}
+.pc-btn{display:flex;flex-direction:column;align-items:center;gap:0.3rem;padding:0.7rem 0.5rem;border-radius:11px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;text-decoration:none;transition:all 0.15s;font-family:'DM Sans',sans-serif}
+.pc-btn:hover{border-color:rgba(255,77,109,0.3);background:rgba(255,77,109,0.05);transform:translateY(-2px)}
+.pc-icon{font-size:1.4rem;line-height:1}
+.pc-label{font-size:0.68rem;font-weight:600;color:var(--text);text-align:center}
+.pc-sub{font-size:0.57rem;color:var(--muted);text-align:center}
+.pc-tip{font-size:0.64rem;color:var(--muted);padding:0.5rem;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:8px;margin-top:0.5rem;line-height:1.5}
+
+/* DOWNLOAD PANEL */
+.dl-panel{margin-bottom:1rem}
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem}
+.dl-btn{display:flex;align-items:center;gap:0.55rem;padding:0.7rem 0.9rem;border-radius:11px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;text-decoration:none;transition:all 0.15s;color:var(--text)}
+.dl-btn:hover{border-color:rgba(255,77,109,0.3);background:rgba(255,77,109,0.05)}
+.dl-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.dl-info{flex:1;min-width:0}
+.dl-name{font-size:0.78rem;font-weight:600;color:var(--text)}
+.dl-meta{font-size:0.62rem;color:var(--muted)}
+.dl-badge{font-size:0.55rem;font-weight:700;padding:0.12rem 0.35rem;border-radius:4px;margin-left:auto;flex-shrink:0}
+.dlb-free{background:rgba(6,214,160,0.15);color:var(--teal)}
+.dlb-mp3{background:rgba(255,209,102,0.15);color:var(--gold)}
+.dlb-mp4{background:rgba(255,77,109,0.15);color:var(--rose)}
+
+/* PLAYLIST */
+.playlist{background:var(--bg3);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:1.25rem}
+.pl-item{display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s}
+.pl-item:last-child{border-bottom:none}
+.pl-item:hover{background:rgba(255,77,109,0.05)}
+.pl-item.playing{background:rgba(255,77,109,0.08)}
+.pl-num{font-size:0.72rem;color:var(--muted);width:20px;text-align:center;flex-shrink:0}
+.pl-thumb{width:36px;height:36px;border-radius:7px;object-fit:cover;background:var(--bg);flex-shrink:0}
+.pl-info{flex:1;min-width:0}
+.pl-track{font-size:0.8rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-artist{font-size:0.67rem;color:var(--muted)}
+.pl-dur{font-size:0.67rem;color:var(--muted);flex-shrink:0}
+.btn{display:inline-flex;align-items:center;gap:0.45rem;padding:0.62rem 1.15rem;border-radius:10px;font-size:0.8rem;font-weight:600;cursor:pointer;border:none;transition:all 0.15s;font-family:'DM Sans',sans-serif;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--rose),#c2185b);color:#fff}
+.btn-primary:hover{opacity:0.85}
+.btn-ghost{background:rgba(255,255,255,0.05);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{background:rgba(255,255,255,0.09);border-color:var(--muted)}
+.btn-row{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.note-bar{font-size:0.66rem;color:var(--muted);text-align:center;padding:0.6rem;border-top:1px solid var(--border);margin-top:0.5rem;line-height:1.6}
+.collapse-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;padding:0.5rem 0;margin-bottom:0.5rem}
+.collapse-toggle:hover .ct-label{color:var(--text)}
+.ct-label{font-size:0.68rem;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase;font-weight:700;font-family:'Syne',sans-serif}
+.ct-arrow{font-size:0.75rem;color:var(--muted);transition:transform 0.2s}
+.ct-arrow.open{transform:rotate(180deg)}
+.collapsible{overflow:hidden;transition:max-height 0.3s ease}
+.collapsible.closed{max-height:0}
+.collapsible.open{max-height:2000px}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;margin-top:3rem;position:relative;z-index:1}
+
+/* FEATURED HERO BANNER */
+.featured-banner{position:relative;margin:0 2rem 0;border-radius:18px;overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;z-index:1}
+.featured-banner:hover{transform:translateY(-3px);box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.featured-bg{width:100%;height:260px;object-fit:cover;object-position:center top;display:block;background:var(--bg3)}
+.featured-grad{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,15,0.97) 0%,rgba(10,8,15,0.75) 50%,rgba(10,8,15,0.2) 100%)}
+.featured-body{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:2rem 2.5rem;max-width:520px}
+.featured-eyebrow{font-size:0.56rem;letter-spacing:4px;color:var(--rose);text-transform:uppercase;font-weight:700;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.4rem}
+.featured-eyebrow::before{content:'';width:18px;height:2px;background:var(--rose);border-radius:2px}
+.featured-title{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:800;letter-spacing:-1px;line-height:1.05;margin-bottom:0.3rem}
+.featured-artist{font-size:0.82rem;color:rgba(240,236,250,0.7);margin-bottom:1rem}
+.featured-btns{display:flex;gap:0.6rem;flex-wrap:wrap}
+.featured-play{display:inline-flex;align-items:center;gap:0.4rem;background:linear-gradient(135deg,var(--rose),#c2185b);color:#fff;border:none;border-radius:10px;padding:0.6rem 1.3rem;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity 0.15s}
+.featured-play:hover{opacity:0.85}
+.featured-more{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(255,255,255,0.08);color:var(--text);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:0.6rem 1.1rem;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+.featured-more:hover{background:rgba(255,255,255,0.14)}
+.featured-badge{position:absolute;top:1rem;right:1rem;font-size:0.58rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:0.22rem 0.6rem;border-radius:6px;background:linear-gradient(135deg,var(--rose),#c2185b);color:#fff;box-shadow:0 4px 12px rgba(255,77,109,0.35)}
+
+/* RECENTLY PLAYED */
+.recently-row{display:flex;gap:0.7rem;overflow-x:auto;scrollbar-width:none;padding-bottom:0.25rem}
+.recently-row::-webkit-scrollbar{display:none}
+.rp-chip{display:flex;align-items:center;gap:0.55rem;padding:0.5rem 0.85rem 0.5rem 0.5rem;background:var(--card);border:1px solid var(--border);border-radius:999px;cursor:pointer;transition:all 0.18s;flex-shrink:0;white-space:nowrap}
+.rp-chip:hover{border-color:rgba(255,77,109,0.3);background:rgba(255,77,109,0.06)}
+.rp-img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--bg3);flex-shrink:0}
+.rp-info{display:flex;flex-direction:column;min-width:0}
+.rp-title{font-size:0.74rem;font-weight:600;color:var(--text)}
+.rp-artist{font-size:0.61rem;color:var(--muted)}
+
+/* ARTIST CHIP on card title (clickable) */
+.artist-link{color:var(--muted);cursor:pointer;font-size:0.66rem;transition:color 0.15s}
+.artist-link:hover{color:var(--rose)}
+
+@media(max-width:768px){
+  .featured-banner{margin:0 1rem}
+  .featured-bg{height:200px}
+  .featured-body{padding:1.25rem 1.5rem}
+  .featured-title{font-size:1.5rem}
+}
+.flogo{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.5rem;letter-spacing:-0.5px}
+footer p{font-size:0.74rem;color:var(--muted);line-height:1.7}
+footer a{color:var(--rose);text-decoration:none}
+@media(max-width:768px){
+  header{padding:0.6rem 1rem}
+  .hdr-nav{display:none}
+  .hero{padding:2rem 1rem}
+  main{padding:0 1rem 4rem}
+  .filters-bar{padding:0.6rem 1rem}
+  .mbody{padding:3.25rem 1.1rem 1.25rem}
+  .src-grid{grid-template-columns:1fr}
+  .dl-grid{grid-template-columns:1fr}
+  .pc-grid{grid-template-columns:repeat(2,1fr)}
+  .mposter{width:80px;bottom:-32px}
+  .mbk{height:190px}
+  .player-wrap iframe{height:270px}
+}
+@media(max-width:480px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:0.75rem}
+}
+</style>
+</head>
+<body>
+<div class="ambient amb1"></div>
+<div class="ambient amb2"></div>
+<div class="ambient amb3"></div>
+
+<header>
+  <div class="logo"><span class="logo-icon">🎵</span> Chill Zone</div>
+  <div class="hdr-search">
+    <i class="ti ti-search"></i>
+    <input type="text" id="hdrQ" placeholder="Search songs, artists, albums..." onkeydown="if(event.key==='Enter')doSearch(this.value)"/>
+  </div>
+  <nav class="hdr-nav">
+    <a href="#" class="on" onclick="loadF('trending');return false">Home</a>
+    <a href="#" onclick="loadF('bollywood');return false">Bollywood</a>
+    <a href="#" onclick="loadF('hollywood');return false">Hollywood</a>
+    <a href="#" onclick="loadF('bhojpuri');return false">Bhojpuri</a>
+    <a href="#" onclick="loadF('punjabi');return false">Punjabi</a>
+    <a href="#" onclick="loadF('devotional');return false">Devotional</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Stream Music Free · No Signup · Video + Audio</div>
+    <h1 class="hero-h1">Your Music,<br/><em>Your Vibe.</em></h1>
+    <p class="hero-sub">Bollywood, Hollywood, Bhojpuri, Punjabi & Devotional — now with <strong style="color:var(--rose)">live YouTube search</strong>, real India trending charts, embeddable checks & playlist track listing via <span style="color:var(--teal)">YouTube Data API v3</span>.</p>
+    <div class="hero-cats">
+      <div class="hcat rose">🎬 Bollywood</div>
+      <div class="hcat teal">🎸 Hollywood</div>
+      <div class="hcat gold">🥁 Bhojpuri</div>
+      <div class="hcat indigo">🎤 Punjabi</div>
+      <div class="hcat pink">🕉️ Devotional</div>
+    </div>
+    <div class="search-big">
+      <input type="text" id="heroQ" placeholder="e.g. Arijit Singh, Shape of You, Jai Ho..." onkeydown="if(event.key==='Enter')doSearch(this.value)"/>
+      <button onclick="doSearch(document.getElementById('heroQ').value)"><i class="ti ti-search"></i> Search</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED BANNER -->
+<div id="featuredBanner" style="display:none;margin-bottom:1.5rem"></div>
+
+<!-- RECENTLY PLAYED -->
+<div id="recentlySection" style="display:none;padding:0 2rem 1rem;position:relative;z-index:1">
+  <div class="sec-hdr" style="margin-bottom:0.65rem">
+    <div class="sec-title" style="font-size:1rem">🕐 Recently Played <span class="sbadge">HISTORY</span></div>
+    <span style="font-size:0.72rem;color:var(--muted);cursor:pointer" onclick="clearRecent()">Clear</span>
+  </div>
+  <div class="recently-row" id="recentlyRow"></div>
+</div>
+
+<div class="filters-bar">
+  <span class="flbl">Filter:</span>
+  <div class="pill on" id="ptrending" onclick="loadF('trending')">🔥 Trending</div>
+  <div class="pill" id="pbollywood" onclick="loadF('bollywood')">🎬 Bollywood</div>
+  <div class="pill" id="phollywood" onclick="loadF('hollywood')">🎸 Hollywood</div>
+  <div class="pill" id="pbhojpuri" onclick="loadF('bhojpuri')">🥁 Bhojpuri</div>
+  <div class="pill" id="ppunjabi" onclick="loadF('punjabi')">🎤 Punjabi</div>
+  <div class="pill" id="pdevotional" onclick="loadF('devotional')">🕉️ Devotional</div>
+  <div class="pill" id="promantic" onclick="loadF('romantic')">❤️ Romantic</div>
+  <div class="pill" id="pparty" onclick="loadF('party')">🎉 Party</div>
+  <div class="pill" id="psad" onclick="loadF('sad')">😢 Sad Songs</div>
+  <div class="pill" id="pnew" onclick="loadF('new')">✨ New Releases</div>
+</div>
+
+<main>
+  <div class="tabs-row">
+    <div class="stab on" id="tvideos" onclick="setTab('videos')"><i class="ti ti-brand-youtube"></i> Video Songs</div>
+    <div class="stab" id="taudio" onclick="setTab('audio')"><i class="ti ti-headphones"></i> Audio / MP3</div>
+    <div class="stab" id="talbums" onclick="setTab('albums')"><i class="ti ti-vinyl"></i> Albums</div>
+    <div class="stab" id="tplaylists" onclick="setTab('playlists')"><i class="ti ti-playlist"></i> Playlists</div>
+  </div>
+  <div class="sec">
+    <div class="sec-hdr">
+      <div class="sec-title" id="secTitle">Trending Now <span class="sbadge">HOT</span></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="loader" id="loaderEl">
+      <div class="ldots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      <p>Loading music…</p>
+    </div>
+    <div id="errEl" style="display:none;text-align:center;padding:4rem;color:var(--muted)">
+      <i class="ti ti-wifi-off" style="font-size:2rem;display:block;margin-bottom:0.5rem"></i>
+      Connection error. Check your internet.
+    </div>
+  </div>
+
+  <!-- MORE TO EXPLORE SECTION -->
+  <div class="sec" id="moreSection" style="display:none">
+    <div class="sec-hdr">
+      <div class="sec-title">🔥 You May Also Like <span class="sbadge">MORE</span></div>
+    </div>
+    <div class="grid" id="moreGrid"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="flogo">🎵 Chill Zone</div>
+  <p>Stream Bollywood · Hollywood · Bhojpuri · Punjabi · Devotional music free</p>
+  <p style="margin-top:0.3rem">Powered by <a href="https://www.youtube.com" target="_blank">YouTube</a> · Audio via JioSaavn · Deezer · Last.fm · All rights belong to respective owners</p>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+  <div class="modal" id="modal">
+    <div class="mbk-wrap" id="mBkWrap">
+      <div class="mbk-ph">🎵</div>
+      <div class="mbk-grad"></div>
+    </div>
+    <button class="mclose" onclick="closeModal()"><i class="ti ti-x"></i></button>
+    <div class="mbody" id="mBody"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  DATA: Extended curated YouTube IDs by category
+// ============================================================
+const SONGS = {
+  trending:[
+    {id:'vGCblbWsiEs',title:'Raataan Lambiyan',artist:'Jubin Nautiyal, Asees Kaur',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2021'},
+    {id:'JfkZ3g6-MkY',title:'Kesariya',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2022'},
+    {id:'JGwWNGJdvx8',title:'Shape of You',artist:'Ed Sheeran',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2017'},
+    {id:'kTJczUoc26U',title:'Paro',artist:'Sachet-Parampara',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2023'},
+    {id:'CevxZvSJLk8',title:'Kala Chashma',artist:'Amar Arshi',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2022'},
+    {id:'DHRuoj7Bb5E',title:'Besharam Rang',artist:'Caralisa Monteiro',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2022'},
+    {id:'_dK2tDK9grQ',title:'Blinding Lights',artist:'The Weeknd',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2019'},
+    {id:'lp-EO5I60KA',title:'Oo Antava',artist:'Indravathi Chauhan',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2022'},
+    {id:'aRQ4c5dpjGk',title:'Tere Vaaste',artist:'Varun Jain',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2023'},
+    {id:'cXw_LnFUgpc',title:'Hawayein',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2017'},
+    {id:'3AtDnEC4zak',title:'As It Was',artist:'Harry Styles',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2022'},
+    {id:'bdoSJBklx8c',title:'Brown Munde',artist:'AP Dhillon',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2020'},
+    {id:'exPGv2Kxqoc',title:'Excuses',artist:'AP Dhillon',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2020'},
+    {id:'b5ypMAmCHT8',title:'Hanuman Chalisa',artist:'Gulshan Kumar',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'1992'},
+    {id:'ZNSjvFLWFvM',title:'Lollipop Lagelu',artist:'Pawan Singh',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2014'},
+    {id:'s36F_7pMXQI',title:'Chaleya',artist:'Arijit Singh, Shilpa Rao',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2023'},
+    {id:'OPf0YbXqDm0',title:'Uptown Funk',artist:'Mark Ronson ft. Bruno Mars',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2014'},
+    {id:'60ItHLz5WEA',title:'Faded',artist:'Alan Walker',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2015'},
+    {id:'VQhfMiSB5Jc',title:'Ram Siya Ram',artist:'Sachet-Parampara',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2023'},
+    {id:'bdYPMsMFDMQ',title:'Jawani Jab Aaweli',artist:'Pawan Singh',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2023'},
+    {id:'RMzUjMWtP2I',title:'Soft',artist:'AP Dhillon',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2021'},
+    {id:'j8HqXAOIAo0',title:'Deva Deva',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2022'},
+    {id:'sENM2wA_FTg',title:'Levitating',artist:'Dua Lipa',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2020'},
+    {id:'pRpeEdMmmQ0',title:'Shallow',artist:'Lady Gaga & Bradley Cooper',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2018'},
+    {id:'MK6G1CDVpGs',title:'Piya Ghar Aavenge',artist:'Khesari Lal Yadav',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2023'},
+    {id:'FaB1XVqGYLI',title:'Ghungroo',artist:'Arijit Singh, Shilpa Rao',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2019'},
+  ],
+  bollywood:[
+    {id:'JfkZ3g6-MkY',title:'Kesariya',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2022'},
+    {id:'vGCblbWsiEs',title:'Raataan Lambiyan',artist:'Jubin Nautiyal',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2021'},
+    {id:'DHRuoj7Bb5E',title:'Besharam Rang',artist:'Caralisa Monteiro',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2022'},
+    {id:'cXw_LnFUgpc',title:'Hawayein',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2017'},
+    {id:'aRQ4c5dpjGk',title:'Tere Vaaste',artist:'Varun Jain',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2023'},
+    {id:'kTJczUoc26U',title:'Paro',artist:'Sachet-Parampara',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2023'},
+    {id:'lp-EO5I60KA',title:'Oo Antava',artist:'Indravathi Chauhan',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2022'},
+    {id:'FaB1XVqGYLI',title:'Ghungroo',artist:'Arijit Singh, Shilpa Rao',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2019'},
+    {id:'j8HqXAOIAo0',title:'Deva Deva',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2022'},
+    {id:'s36F_7pMXQI',title:'Chaleya',artist:'Arijit Singh, Shilpa Rao',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2023'},
+    {id:'xQhzToEBHkc',title:'Zaalima',artist:'Arijit Singh, Harshdeep Kaur',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2017'},
+    {id:'8yFGMiTfTp0',title:'Tum Hi Ho',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2013'},
+    {id:'VRsGGN40xok',title:'Kal Ho Naa Ho',artist:'Sonu Nigam',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2003'},
+    {id:'9fbmDPuNFdo',title:'Sooraj Dooba Hai',artist:'Arijit Singh, Aditi Singh Sharma',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2015'},
+    {id:'x30DqNlm6E4',title:'Dil Diyan Gallan',artist:'Atif Aslam',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2017'},
+    {id:'MK-HKDGhCHg',title:'Ae Dil Hai Mushkil',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2016'},
+    {id:'lGiMlk0SHuE',title:'Agar Tum Saath Ho',artist:'Alka Yagnik, Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2015'},
+    {id:'2h7LW-OY2oA',title:'Lag Ja Gale',artist:'Lata Mangeshkar',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'1964'},
+    {id:'iVRMUCDVsAI',title:'Abhi Mujh Mein Kahin',artist:'Sonu Nigam',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2012'},
+    {id:'gFGzg-kGpf0',title:'Mann Mera',artist:'Gajendra Verma',cat:'Bollywood',badge:'cb-bw',emoji:'🎬',year:'2013'},
+  ],
+  hollywood:[
+    {id:'JGwWNGJdvx8',title:'Shape of You',artist:'Ed Sheeran',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2017'},
+    {id:'_dK2tDK9grQ',title:'Blinding Lights',artist:'The Weeknd',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2019'},
+    {id:'3AtDnEC4zak',title:'As It Was',artist:'Harry Styles',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2022'},
+    {id:'RgKAFK5djSk',title:'See You Again',artist:'Wiz Khalifa ft. Charlie Puth',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2015'},
+    {id:'fJ9rUzIMcZQ',title:'Bohemian Rhapsody',artist:'Queen',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'1975'},
+    {id:'hT_nvWreIhg',title:'Counting Stars',artist:'OneRepublic',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2013'},
+    {id:'OPf0YbXqDm0',title:'Uptown Funk',artist:'Mark Ronson ft. Bruno Mars',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2014'},
+    {id:'ru0K8uLhF_8',title:'Animals',artist:'Maroon 5',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2014'},
+    {id:'60ItHLz5WEA',title:'Faded',artist:'Alan Walker',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2015'},
+    {id:'450p7goxZqg',title:'All of Me',artist:'John Legend',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2013'},
+    {id:'09R8_2nJtjg',title:'Sugar',artist:'Maroon 5',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2014'},
+    {id:'lp-EO5I60KA',title:'Stay With Me',artist:'Sam Smith',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2014'},
+    {id:'H5v3kku4y6Q',title:'Happy',artist:'Pharrell Williams',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2013'},
+    {id:'nfWlot6h_JM',title:'Shake It Off',artist:'Taylor Swift',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2014'},
+    {id:'kOkQ4T5WO9E',title:'Photograph',artist:'Ed Sheeran',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2014'},
+    {id:'pRpeEdMmmQ0',title:'Shallow',artist:'Lady Gaga & Bradley Cooper',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2018'},
+    {id:'sENM2wA_FTg',title:'Levitating',artist:'Dua Lipa',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2020'},
+    {id:'5qap5aO4i9A',title:'lofi hip hop radio',artist:'Lofi Girl',cat:'Hollywood',badge:'cb-hw',emoji:'🎸',year:'2020'},
+  ],
+  bhojpuri:[
+    {id:'MK6G1CDVpGs',title:'Piya Ghar Aavenge',artist:'Khesari Lal Yadav',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2023'},
+    {id:'ZNSjvFLWFvM',title:'Lollipop Lagelu',artist:'Pawan Singh',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2014'},
+    {id:'yQXBlnBu6pE',title:'Teri Aankhon Mein',artist:'Neha Kakkar',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2022'},
+    {id:'0W7DtA9V3pI',title:'Patna Se Pyaar',artist:'Khesari Lal',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2022'},
+    {id:'bdYPMsMFDMQ',title:'Jawani Jab Aaweli',artist:'Pawan Singh',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2023'},
+    {id:'1y6smkh6c-0',title:'Lahanga Utha Ke',artist:'Khesari Lal Yadav',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2022'},
+    {id:'EWGAlkLkXrY',title:'Gori Tor Chunri Ba Lal',artist:'Dinesh Lal Yadav',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2021'},
+    {id:'cg8-bM-M6NQ',title:'Tohar Chunri',artist:'Ritesh Pandey',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2022'},
+    {id:'JqmhXnWmDuA',title:'Saiya Arab Gaile',artist:'Khesari Lal Yadav',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2021'},
+    {id:'iFzPLjLSCF4',title:'Bhatar Aihe Holi Ke Baad',artist:'Pawan Singh',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2022'},
+    {id:'vBcks7rZoGg',title:'Kamariya Hile',artist:'Khesari Lal Yadav',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2020'},
+    {id:'bq4aCVuqmI8',title:'Superhit Bhojpuri Song',artist:'Dinesh Lal Yadav Nirahua',cat:'Bhojpuri',badge:'cb-bj',emoji:'🥁',year:'2021'},
+  ],
+  punjabi:[
+    {id:'CevxZvSJLk8',title:'Kala Chashma',artist:'Amar Arshi',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2022'},
+    {id:'2tMCkxT1gvg',title:'Lover',artist:'Diljit Dosanjh',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2021'},
+    {id:'ywOBUc4_eCo',title:'GOAT',artist:'Diljit Dosanjh',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2020'},
+    {id:'MfJqyFfGYFk',title:'G.O.A.T.',artist:'AP Dhillon',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2019'},
+    {id:'exPGv2Kxqoc',title:'Excuses',artist:'AP Dhillon',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2020'},
+    {id:'bdoSJBklx8c',title:'Brown Munde',artist:'AP Dhillon',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2020'},
+    {id:'RMzUjMWtP2I',title:'Soft',artist:'AP Dhillon',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2021'},
+    {id:'rWGrvKoP_6E',title:'After Hours (Punjabi)',artist:'Remix',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2021'},
+    {id:'NRqBHMJ9KlI',title:'Vibe',artist:'AP Dhillon',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2021'},
+    {id:'hL2bDdHRiT8',title:'With You',artist:'AP Dhillon',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2021'},
+    {id:'3qg96j08-D8',title:'Peaches',artist:'Diljit Dosanjh',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2021'},
+    {id:'Xuy-RThG_zk',title:'Do You Know',artist:'Diljit Dosanjh',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2016'},
+    {id:'4CJNRM7Dq1w',title:'Ikk Kudi',artist:'Diljit Dosanjh',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2016'},
+    {id:'9H78GUPZ880',title:'High End',artist:'B Praak, Jaani',cat:'Punjabi',badge:'cb-pj',emoji:'🎤',year:'2019'},
+  ],
+  devotional:[
+    {id:'wuppT3OjayI',title:'Jai Ganesh Deva',artist:'Anuradha Paudwal',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2018'},
+    {id:'b5ypMAmCHT8',title:'Hanuman Chalisa',artist:'Gulshan Kumar',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'1992'},
+    {id:'TqVgJHlhFh4',title:'Om Jai Jagdish Hare',artist:'Various Artists',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2020'},
+    {id:'nDrAhSXBuVE',title:'Maa Durga Aarti',artist:'Anuradha Paudwal',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2019'},
+    {id:'f-sRaJvOWEo',title:'Shiv Tandav Stotram',artist:'Shankar Mahadevan',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2021'},
+    {id:'QV_n3FP3ZKI',title:'Ganpati Bappa Morya',artist:'Shankar Mahadevan',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2019'},
+    {id:'MIw31SWDX5c',title:'Saraswati Vandana',artist:'Lata Mangeshkar',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2000'},
+    {id:'sHZBIzqGUgM',title:'Laxmi Aarti',artist:'Anuradha Paudwal',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2017'},
+    {id:'UDzjJ6oKlQI',title:'Gayatri Mantra',artist:'Anuradha Paudwal',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2018'},
+    {id:'VQhfMiSB5Jc',title:'Ram Siya Ram',artist:'Sachet-Parampara',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2023'},
+    {id:'HGpHq3kEBG8',title:'Aarti Kunj Bihari Ki',artist:'Lata Mangeshkar',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2010'},
+    {id:'c8G-M5GDpow',title:'Shree Hanuman Chalisa',artist:'Anuradha Paudwal',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2019'},
+    {id:'Nj1IFQvvEMg',title:'Sunderkand Path',artist:'Prem Prakash Dubey',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2020'},
+    {id:'3e_H5wM3qHo',title:'Shiv Aarti',artist:'Anuradha Paudwal',cat:'Devotional',badge:'cb-dv',emoji:'🕉️',year:'2019'},
+  ],
+  romantic:[
+    {id:'JfkZ3g6-MkY',title:'Kesariya',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'❤️',year:'2022'},
+    {id:'cXw_LnFUgpc',title:'Hawayein',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'❤️',year:'2017'},
+    {id:'aRQ4c5dpjGk',title:'Tere Vaaste',artist:'Varun Jain',cat:'Bollywood',badge:'cb-bw',emoji:'❤️',year:'2023'},
+    {id:'RgKAFK5djSk',title:'See You Again',artist:'Wiz Khalifa',cat:'Hollywood',badge:'cb-hw',emoji:'❤️',year:'2015'},
+    {id:'3AtDnEC4zak',title:'As It Was',artist:'Harry Styles',cat:'Hollywood',badge:'cb-hw',emoji:'❤️',year:'2022'},
+    {id:'exPGv2Kxqoc',title:'Excuses',artist:'AP Dhillon',cat:'Punjabi',badge:'cb-pj',emoji:'❤️',year:'2020'},
+    {id:'450p7goxZqg',title:'All of Me',artist:'John Legend',cat:'Hollywood',badge:'cb-hw',emoji:'❤️',year:'2013'},
+    {id:'8yFGMiTfTp0',title:'Tum Hi Ho',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'❤️',year:'2013'},
+    {id:'xQhzToEBHkc',title:'Zaalima',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'❤️',year:'2017'},
+    {id:'lGiMlk0SHuE',title:'Agar Tum Saath Ho',artist:'Alka Yagnik, Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'❤️',year:'2015'},
+    {id:'pRpeEdMmmQ0',title:'Shallow',artist:'Lady Gaga & Bradley Cooper',cat:'Hollywood',badge:'cb-hw',emoji:'❤️',year:'2018'},
+    {id:'kOkQ4T5WO9E',title:'Photograph',artist:'Ed Sheeran',cat:'Hollywood',badge:'cb-hw',emoji:'❤️',year:'2014'},
+  ],
+  party:[
+    {id:'CevxZvSJLk8',title:'Kala Chashma',artist:'Amar Arshi',cat:'Punjabi',badge:'cb-pj',emoji:'🎉',year:'2022'},
+    {id:'DHRuoj7Bb5E',title:'Besharam Rang',artist:'Deepika Padukone',cat:'Bollywood',badge:'cb-bw',emoji:'🎉',year:'2022'},
+    {id:'OPf0YbXqDm0',title:'Uptown Funk',artist:'Mark Ronson ft. Bruno Mars',cat:'Hollywood',badge:'cb-hw',emoji:'🎉',year:'2014'},
+    {id:'bdYPMsMFDMQ',title:'Jawani Jab Aaweli',artist:'Pawan Singh',cat:'Bhojpuri',badge:'cb-bj',emoji:'🎉',year:'2023'},
+    {id:'bdoSJBklx8c',title:'Brown Munde',artist:'AP Dhillon',cat:'Punjabi',badge:'cb-pj',emoji:'🎉',year:'2020'},
+    {id:'lp-EO5I60KA',title:'Oo Antava',artist:'Indravathi Chauhan',cat:'Bollywood',badge:'cb-bw',emoji:'🎉',year:'2022'},
+    {id:'H5v3kku4y6Q',title:'Happy',artist:'Pharrell Williams',cat:'Hollywood',badge:'cb-hw',emoji:'🎉',year:'2013'},
+    {id:'09R8_2nJtjg',title:'Sugar',artist:'Maroon 5',cat:'Hollywood',badge:'cb-hw',emoji:'🎉',year:'2014'},
+    {id:'sENM2wA_FTg',title:'Levitating',artist:'Dua Lipa',cat:'Hollywood',badge:'cb-hw',emoji:'🎉',year:'2020'},
+    {id:'nfWlot6h_JM',title:'Shake It Off',artist:'Taylor Swift',cat:'Hollywood',badge:'cb-hw',emoji:'🎉',year:'2014'},
+  ],
+  sad:[
+    {id:'cXw_LnFUgpc',title:'Hawayein',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'😢',year:'2017'},
+    {id:'RgKAFK5djSk',title:'See You Again',artist:'Wiz Khalifa',cat:'Hollywood',badge:'cb-hw',emoji:'😢',year:'2015'},
+    {id:'60ItHLz5WEA',title:'Faded',artist:'Alan Walker',cat:'Hollywood',badge:'cb-hw',emoji:'😢',year:'2015'},
+    {id:'kTJczUoc26U',title:'Paro',artist:'Sachet-Parampara',cat:'Bollywood',badge:'cb-bw',emoji:'😢',year:'2023'},
+    {id:'exPGv2Kxqoc',title:'Excuses',artist:'AP Dhillon',cat:'Punjabi',badge:'cb-pj',emoji:'😢',year:'2020'},
+    {id:'lGiMlk0SHuE',title:'Agar Tum Saath Ho',artist:'Alka Yagnik, Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'😢',year:'2015'},
+    {id:'pRpeEdMmmQ0',title:'Shallow',artist:'Lady Gaga & Bradley Cooper',cat:'Hollywood',badge:'cb-hw',emoji:'😢',year:'2018'},
+    {id:'MK-HKDGhCHg',title:'Ae Dil Hai Mushkil',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'😢',year:'2016'},
+    {id:'iVRMUCDVsAI',title:'Abhi Mujh Mein Kahin',artist:'Sonu Nigam',cat:'Bollywood',badge:'cb-bw',emoji:'😢',year:'2012'},
+    {id:'8yFGMiTfTp0',title:'Tum Hi Ho',artist:'Arijit Singh',cat:'Bollywood',badge:'cb-bw',emoji:'😢',year:'2013'},
+  ],
+  new:[
+    {id:'s36F_7pMXQI',title:'Chaleya',artist:'Arijit Singh, Shilpa Rao',cat:'Bollywood',badge:'cb-bw',emoji:'✨',year:'2023'},
+    {id:'kTJczUoc26U',title:'Paro',artist:'Sachet-Parampara',cat:'Bollywood',badge:'cb-bw',emoji:'✨',year:'2023'},
+    {id:'3AtDnEC4zak',title:'As It Was',artist:'Harry Styles',cat:'Hollywood',badge:'cb-hw',emoji:'✨',year:'2022'},
+    {id:'MK6G1CDVpGs',title:'Piya Ghar Aavenge',artist:'Khesari Lal Yadav',cat:'Bhojpuri',badge:'cb-bj',emoji:'✨',year:'2023'},
+    {id:'bdYPMsMFDMQ',title:'Jawani Jab Aaweli',artist:'Pawan Singh',cat:'Bhojpuri',badge:'cb-bj',emoji:'✨',year:'2023'},
+    {id:'RMzUjMWtP2I',title:'Soft',artist:'AP Dhillon',cat:'Punjabi',badge:'cb-pj',emoji:'✨',year:'2021'},
+    {id:'VQhfMiSB5Jc',title:'Ram Siya Ram',artist:'Sachet-Parampara',cat:'Devotional',badge:'cb-dv',emoji:'✨',year:'2023'},
+    {id:'sENM2wA_FTg',title:'Levitating',artist:'Dua Lipa',cat:'Hollywood',badge:'cb-hw',emoji:'✨',year:'2020'},
+  ]
+};
+
+const ALBUMS=[
+  {id:'PLjS6rBVbDnBM8iFUBJAaHCcTGMcVR2YMw',firstVid:'j8HqXAOIAo0',title:'Brahmastra OST',artist:'Pritam',cat:'Bollywood',badge:'cb-bw',emoji:'💿',year:'2022',type:'playlist'},
+  {id:'PLjS6rBVbDnBPR0FBMpCNOLvLimcCn1vSx',firstVid:'s36F_7pMXQI',title:'Jawan OST',artist:'Anirudh Ravichander',cat:'Bollywood',badge:'cb-bw',emoji:'💿',year:'2023',type:'playlist'},
+  {id:'PLFgquLnL59akA2PflFpeQG9L01VFg90wS',firstVid:'aRQ4c5dpjGk',title:'Rocky Aur Rani OST',artist:'Pritam',cat:'Bollywood',badge:'cb-bw',emoji:'💿',year:'2023',type:'playlist'},
+  {id:'PLH6pfBXQXHEC2uDmDy4-sPB8c6RDQrFZB',firstVid:'JGwWNGJdvx8',title:'÷ (Divide) Album',artist:'Ed Sheeran',cat:'Hollywood',badge:'cb-hw',emoji:'💿',year:'2017',type:'playlist'},
+  {id:'PLbZ_q0IbQgP5dALCVMKSP5PeoxMbNFJQ3',firstVid:'_dK2tDK9grQ',title:'After Hours Album',artist:'The Weeknd',cat:'Hollywood',badge:'cb-hw',emoji:'💿',year:'2020',type:'playlist'},
+  {id:'PL9tY0BWXOZFvVeSxFDpUcHZAaXaJzLkLF',firstVid:'Xuy-RThG_zk',title:'Diljit Dosanjh Best',artist:'Diljit Dosanjh',cat:'Punjabi',badge:'cb-pj',emoji:'💿',year:'2021',type:'playlist'},
+  {id:'PLjS6rBVbDnBM0N5fOGD3BJ8LRpYXpfNKf',firstVid:'b5ypMAmCHT8',title:'Devotional Morning',artist:'Anuradha Paudwal',cat:'Devotional',badge:'cb-dv',emoji:'💿',year:'2020',type:'playlist'},
+  {id:'PLjS6rBVbDnBNyWgGnl7bT4lSCOQCsAGi6',firstVid:'ZNSjvFLWFvM',title:'Khesari Lal Hits',artist:'Khesari Lal Yadav',cat:'Bhojpuri',badge:'cb-bj',emoji:'💿',year:'2022',type:'playlist'},
+];
+const PLAYLISTS=[
+  {id:'PLH6pfBXQXHEC2uDmDy4-sPB8c6RDQrFZB',firstVid:'JfkZ3g6-MkY',title:'Bollywood Hits 2024',artist:'Chill Zone Picks',cat:'Bollywood',badge:'cb-bw',emoji:'🎶',year:'2024',type:'playlist'},
+  {id:'PLbZ_q0IbQgP5dALCVMKSP5PeoxMbNFJQ3',firstVid:'JGwWNGJdvx8',title:'Top Hollywood Songs',artist:'Chill Zone Picks',cat:'Hollywood',badge:'cb-hw',emoji:'🎶',year:'2024',type:'playlist'},
+  {id:'PL9tY0BWXOZFvVeSxFDpUcHZAaXaJzLkLF',firstVid:'CevxZvSJLk8',title:'Best of Punjabi 2024',artist:'Chill Zone Picks',cat:'Punjabi',badge:'cb-pj',emoji:'🎶',year:'2024',type:'playlist'},
+  {id:'PLFgquLnL59akA2PflFpeQG9L01VFg90wS',firstVid:'ZNSjvFLWFvM',title:'Bhojpuri Superhits',artist:'Chill Zone Picks',cat:'Bhojpuri',badge:'cb-bj',emoji:'🎶',year:'2024',type:'playlist'},
+  {id:'PLjS6rBVbDnBM0N5fOGD3BJ8LRpYXpfNKf',firstVid:'b5ypMAmCHT8',title:'Devotional Morning',artist:'Chill Zone Picks',cat:'Devotional',badge:'cb-dv',emoji:'🎶',year:'2024',type:'playlist'},
+  {id:'PLH6pfBXQXHECijiRB_vo4QyyFjG45HHFK',firstVid:'cXw_LnFUgpc',title:'Arijit Singh Hits',artist:'Chill Zone Picks',cat:'Bollywood',badge:'cb-bw',emoji:'🎶',year:'2024',type:'playlist'},
+  {id:'PLWmFM23dMkJBhpC2A_iyWpzHQLcB6-kRA',firstVid:'JfkZ3g6-MkY',title:'Romantic Love Songs',artist:'Chill Zone Picks',cat:'Mix',badge:'cb-al',emoji:'🎶',year:'2024',type:'playlist'},
+  {id:'PL6NdkXsPL07ePWjVhBLUHBLlFnC3LTZ05',firstVid:'CevxZvSJLk8',title:'Party Anthems',artist:'Chill Zone Picks',cat:'Mix',badge:'cb-al',emoji:'🎶',year:'2024',type:'playlist'},
+];
+
+let curF='trending', curTab='videos';
+
+// ============================================================
+//  YOUTUBE DATA API v3
+// ============================================================
+const YT_API_KEY = 'AIzaSyBgCFI8Kcu2hRYzLBjGSqcBm99kP5mTEC4';
+const YT_API    = 'https://www.googleapis.com/youtube/v3';
+
+// Cache: videoId → {embeddable, duration, thumb}
+const _ytMeta = {};
+
+async function ytVideoMeta(ids) {
+  const uncached = ids.filter(id => !_ytMeta[id]);
+  if (uncached.length) {
+    try {
+      const r = await fetch(`${YT_API}/videos?part=contentDetails,status,snippet&id=${uncached.join(',')}&key=${YT_API_KEY}`);
+      const d = await r.json();
+      (d.items || []).forEach(item => {
+        const dur = item.contentDetails?.duration || '';
+        const secs = parseDuration(dur);
+        _ytMeta[item.id] = {
+          embeddable: item.status?.embeddable !== false,
+          duration: secs,
+          durationStr: formatDuration(secs),
+          thumb: item.snippet?.thumbnails?.maxres?.url
+              || item.snippet?.thumbnails?.high?.url
+              || item.snippet?.thumbnails?.medium?.url
+              || `https://img.youtube.com/vi/${item.id}/mqdefault.jpg`,
+          title: item.snippet?.title,
+          channelTitle: item.snippet?.channelTitle,
+        };
+      });
+      // Mark any ID that returned nothing (deleted/private)
+      uncached.forEach(id => { if (!_ytMeta[id]) _ytMeta[id] = { embeddable: false, duration: 0, durationStr: '', thumb: `https://img.youtube.com/vi/${id}/mqdefault.jpg` }; });
+    } catch(e) { console.warn('ytVideoMeta failed', e); }
+  }
+  return ids.map(id => _ytMeta[id] || {});
+}
+
+function parseDuration(iso) {
+  if (!iso) return 0;
+  const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  if (!m) return 0;
+  return (parseInt(m[1]||0)*3600) + (parseInt(m[2]||0)*60) + parseInt(m[3]||0);
+}
+function formatDuration(s) {
+  if (!s) return '';
+  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  if (h) return `${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+  return `${m}:${String(sec).padStart(2,'0')}`;
+}
+
+// Fetch playlist items from YouTube Data API
+async function ytPlaylistItems(playlistId, maxResults=20) {
+  try {
+    const r = await fetch(`${YT_API}/playlistItems?part=snippet,contentDetails&playlistId=${encodeURIComponent(playlistId)}&maxResults=${maxResults}&key=${YT_API_KEY}`);
+    const d = await r.json();
+    return (d.items || []).map(item => ({
+      id: item.contentDetails?.videoId || item.snippet?.resourceId?.videoId,
+      title: item.snippet?.title || '',
+      artist: item.snippet?.videoOwnerChannelTitle || '',
+      thumb: item.snippet?.thumbnails?.medium?.url || item.snippet?.thumbnails?.default?.url || '',
+    })).filter(i => i.id && i.title !== 'Deleted video' && i.title !== 'Private video');
+  } catch(e) { return []; }
+}
+
+// Real YouTube search via Data API v3
+async function ytSearch(query, maxResults=20) {
+  try {
+    const r = await fetch(`${YT_API}/search?part=snippet&q=${encodeURIComponent(query)}&type=video&videoCategoryId=10&regionCode=IN&relevanceLanguage=hi&maxResults=${maxResults}&key=${YT_API_KEY}`);
+    const d = await r.json();
+    return (d.items || []).map(item => ({
+      id: item.id?.videoId,
+      title: item.snippet?.title || '',
+      artist: item.snippet?.channelTitle || '',
+      cat: 'Search',
+      badge: 'cb-bw',
+      emoji: '🎵',
+      year: (item.snippet?.publishedAt || '').slice(0,4),
+      thumb: item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.medium?.url || '',
+    })).filter(i => i.id);
+  } catch(e) { return []; }
+}
+
+// Real YouTube trending for India
+async function ytTrending(maxResults=20) {
+  try {
+    const r = await fetch(`${YT_API}/videos?part=snippet,contentDetails,status&chart=mostPopular&videoCategoryId=10&regionCode=IN&maxResults=${maxResults}&key=${YT_API_KEY}`);
+    const d = await r.json();
+    return (d.items || []).map(item => {
+      const secs = parseDuration(item.contentDetails?.duration || '');
+      _ytMeta[item.id] = { embeddable: item.status?.embeddable !== false, duration: secs, durationStr: formatDuration(secs), thumb: item.snippet?.thumbnails?.high?.url || `https://img.youtube.com/vi/${item.id}/mqdefault.jpg` };
+      return {
+        id: item.id,
+        title: item.snippet?.title || '',
+        artist: item.snippet?.channelTitle || '',
+        cat: 'Trending',
+        badge: 'cb-bw',
+        emoji: '🔥',
+        year: (item.snippet?.publishedAt || '').slice(0,4),
+        thumb: _ytMeta[item.id].thumb,
+        durationStr: _ytMeta[item.id].durationStr,
+        embeddable: _ytMeta[item.id].embeddable,
+      };
+    });
+  } catch(e) { return []; }
+}
+
+// ============================================================
+//  AUDIO API ENGINE — JioSaavn → Deezer → LastFM cascade
+// ============================================================
+const JIOSAAVN_BASE = 'https://saavn.dev/api';
+const DEEZER_BASE   = 'https://api.deezer.com';
+const LASTFM_BASE   = 'https://ws.audioscrobbler.com/2.0';
+const LASTFM_KEY    = 'd4d89d66fcfa2b44d31bc25a9bf07e46'; // public demo key
+
+async function searchJioSaavn(query) {
+  try {
+    const r = await fetch(`${JIOSAAVN_BASE}/search/songs?query=${encodeURIComponent(query)}&limit=6`);
+    if (!r.ok) throw new Error('jiosaavn '+r.status);
+    const d = await r.json();
+    const songs = d?.data?.results || [];
+    return songs.map(s => ({
+      source: 'jiosaavn',
+      title: s.name || s.title || '',
+      artist: (s.artists?.primary?.map(a=>a.name)||[s.artistMap?.primaryArtists?.[0]?.name||'']).join(', '),
+      album: s.album?.name || '',
+      image: s.image?.[s.image.length-1]?.url || s.image?.[0]?.url || '',
+      url: s.downloadUrl?.[s.downloadUrl.length-1]?.url || s.downloadUrl?.[0]?.url || '',
+      duration: s.duration || 0,
+      id: s.id || '',
+    })).filter(s=>s.url);
+  } catch(e){ return []; }
+}
+
+async function searchDeezer(query) {
+  try {
+    // Deezer requires CORS proxy for direct API; use their unofficial CORS-enabled endpoint
+    const r = await fetch(`https://cors-anywhere.herokuapp.com/${DEEZER_BASE}/search?q=${encodeURIComponent(query)}&limit=5`);
+    if (!r.ok) throw new Error('deezer '+r.status);
+    const d = await r.json();
+    return (d.data||[]).map(s=>({
+      source: 'deezer',
+      title: s.title || '',
+      artist: s.artist?.name || '',
+      album: s.album?.title || '',
+      image: s.album?.cover_medium || '',
+      url: s.preview || '',
+      duration: s.duration || 0,
+      id: String(s.id||''),
+      deezerId: s.id,
+    })).filter(s=>s.url);
+  } catch(e){ return []; }
+}
+
+async function searchLastFM(query) {
+  try {
+    const r = await fetch(`${LASTFM_BASE}/?method=track.search&track=${encodeURIComponent(query)}&api_key=${LASTFM_KEY}&format=json&limit=6`);
+    if (!r.ok) throw new Error('lastfm '+r.status);
+    const d = await r.json();
+    const tracks = d?.results?.trackmatches?.track || [];
+    return tracks.map(s=>({
+      source: 'lastfm',
+      title: s.name || '',
+      artist: s.artist || '',
+      album: '',
+      image: s.image?.find(i=>i.size==='large')?.['#text'] || s.image?.[1]?.['#text'] || '',
+      url: s.url || '',   // LastFM doesn't give playable URLs — give link to page
+      duration: 0,
+      id: s.mbid || (s.name+s.artist),
+      lfmUrl: s.url,
+    }));
+  } catch(e){ return []; }
+}
+
+async function searchAllAudio(query) {
+  // Fire all 3 in parallel, cascade results
+  const [jio, deezer, lastfm] = await Promise.all([
+    searchJioSaavn(query),
+    searchDeezer(query),
+    searchLastFM(query)
+  ]);
+  const results = [];
+  // Prioritise JioSaavn (has actual MP3 URLs), then Deezer (30s preview), then LastFM (metadata/link)
+  jio.forEach(s=>results.push(s));
+  deezer.forEach(s=>{ if(!results.find(r=>r.title.toLowerCase()===s.title.toLowerCase())) results.push(s); });
+  // LastFM only as fallback metadata
+  if(results.length < 3) lastfm.forEach(s=>results.push(s));
+  return { results, sources: { jio: jio.length>0, deezer: deezer.length>0, lastfm: lastfm.length>0 } };
+}
+
+// ============================================================
+//  VIDEO SOURCE FALLBACK: YT → Piped → Invidious pool
+// ============================================================
+// Piped is most reliable for embedding; Invidious instances vary.
+// We try multiple Invidious instances in case one has embedding disabled.
+const INVIDIOUS_INSTANCES = [
+  'https://inv.nadeko.net',
+  'https://invidious.privacydev.net',
+  'https://yewtu.be',
+  'https://invidious.slipfox.xyz',
+  'https://vid.puffyan.us',
+];
+let _invIdx = 0;
+function getInvidiousInstance() {
+  return INVIDIOUS_INSTANCES[_invIdx % INVIDIOUS_INSTANCES.length];
+}
+const INVIDIOUS_INSTANCE = INVIDIOUS_INSTANCES[0]; // for links (non-embed)
+const PIPED_INSTANCE     = 'https://piped.video';
+
+function getVideoEmbed(ytId, source='yt') {
+  if(source==='invidious') {
+    const inst = getInvidiousInstance();
+    return `${inst}/embed/${ytId}?autoplay=1&listen=0`;
+  }
+  if(source==='piped') return `https://piped.video/embed/${ytId}`;
+  return `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+}
+
+// ============================================================
+//  PLAYER CHOOSER — builds HTML for all platform options
+// ============================================================
+function buildPlayerChooser(ytId, title, artist) {
+  const ytUrl   = `https://www.youtube.com/watch?v=${ytId}`;
+  const invUrl  = `${INVIDIOUS_INSTANCE}/watch?v=${ytId}`;
+  const pipedUrl= `${PIPED_INSTANCE}/watch?v=${ytId}`;
+  const vlcUrl  = `vlc://${ytUrl}`;
+  const mxUrl   = `intent:${ytUrl}#Intent;package=com.mxtech.videoplayer.ad;S.title=${encodeURIComponent(title)};end`;
+  const potUrl  = `potplayer://${ytUrl}`;
+  const mpvUrl  = `mpv://${ytUrl}`;
+
+  return `
+  <div class="player-chooser">
+    <div class="collapse-toggle" onclick="toggleCollapse('pcol')">
+      <span class="ct-label">▶ Choose Your Player</span>
+      <span class="ct-arrow open" id="pcol-arrow">▾</span>
+    </div>
+    <div class="collapsible open" id="pcol">
+      <div class="pc-grid">
+        <a class="pc-btn" href="${ytUrl}" target="_blank">
+          <span class="pc-icon">▶️</span>
+          <span class="pc-label">YouTube</span>
+          <span class="pc-sub">Browser · HD</span>
+        </a>
+        <a class="pc-btn" href="${invUrl}" target="_blank">
+          <span class="pc-icon">🔓</span>
+          <span class="pc-label">Invidious</span>
+          <span class="pc-sub">No tracking</span>
+        </a>
+        <a class="pc-btn" href="${pipedUrl}" target="_blank">
+          <span class="pc-icon">🚰</span>
+          <span class="pc-label">Piped.video</span>
+          <span class="pc-sub">Privacy · Free</span>
+        </a>
+        <a class="pc-btn" href="${vlcUrl}" onclick="showVlcTip()">
+          <span class="pc-icon">🔶</span>
+          <span class="pc-label">VLC Player</span>
+          <span class="pc-sub">Desktop · Android</span>
+        </a>
+        <a class="pc-btn" href="${mxUrl}">
+          <span class="pc-icon">📱</span>
+          <span class="pc-label">MX Player</span>
+          <span class="pc-sub">Android only</span>
+        </a>
+        <a class="pc-btn" href="${potUrl}" onclick="showPotTip()">
+          <span class="pc-icon">🖥️</span>
+          <span class="pc-label">PotPlayer</span>
+          <span class="pc-sub">Windows</span>
+        </a>
+        <a class="pc-btn" href="${mpvUrl}">
+          <span class="pc-icon">⚡</span>
+          <span class="pc-label">MPV Player</span>
+          <span class="pc-sub">Cross-platform</span>
+        </a>
+        <a class="pc-btn" onclick="openWMP('${ytUrl}')">
+          <span class="pc-icon">🪟</span>
+          <span class="pc-label">Windows Media</span>
+          <span class="pc-sub">Via URL stream</span>
+        </a>
+        <a class="pc-btn" href="https://music.youtube.com/watch?v=${ytId}" target="_blank">
+          <span class="pc-icon">🎵</span>
+          <span class="pc-label">YT Music</span>
+          <span class="pc-sub">Audio focus</span>
+        </a>
+      </div>
+      <div class="pc-tip" id="playerTip">💡 VLC / PotPlayer / MX Player must be installed on your device. Clicking will try to open the app directly. If it doesn't open, copy the YouTube link and paste it in the player's Open Network Stream.</div>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+//  DOWNLOAD PANEL
+// ============================================================
+function buildDownloadPanel(ytId, title, artist) {
+  const q = encodeURIComponent(title+' '+artist);
+  const ytUrl = `https://www.youtube.com/watch?v=${ytId}`;
+  return `
+  <div class="dl-panel">
+    <div class="collapse-toggle" onclick="toggleCollapse('dlcol')">
+      <span class="ct-label">⬇ Download Song</span>
+      <span class="ct-arrow open" id="dlcol-arrow">▾</span>
+    </div>
+    <div class="collapsible open" id="dlcol">
+      <div class="dl-grid">
+        <a class="dl-btn" href="https://cobalt.tools/#${encodeURIComponent(ytUrl)}" target="_blank">
+          <div class="dl-icon" style="background:rgba(6,214,160,0.12)">🪸</div>
+          <div class="dl-info">
+            <div class="dl-name">Cobalt.tools</div>
+            <div class="dl-meta">MP3 + MP4 · No ads</div>
+          </div>
+          <span class="dl-badge dlb-free">BEST</span>
+        </a>
+        <a class="dl-btn" href="https://www.y2mate.com/youtube/${ytId}" target="_blank">
+          <div class="dl-icon" style="background:rgba(255,77,109,0.12)">⚡</div>
+          <div class="dl-info">
+            <div class="dl-name">Y2Mate</div>
+            <div class="dl-meta">MP3 / MP4 / WebM</div>
+          </div>
+          <span class="dl-badge dlb-mp3">MP3</span>
+        </a>
+        <a class="dl-btn" href="https://en.savefrom.net/#${encodeURIComponent(ytUrl)}" target="_blank">
+          <div class="dl-icon" style="background:rgba(255,209,102,0.12)">💾</div>
+          <div class="dl-info">
+            <div class="dl-name">SaveFrom.net</div>
+            <div class="dl-meta">Fast · Multiple quality</div>
+          </div>
+          <span class="dl-badge dlb-mp4">MP4</span>
+        </a>
+        <a class="dl-btn" href="https://ytmp3.cc/en13/youtube-to-mp3/?url=${encodeURIComponent(ytUrl)}" target="_blank">
+          <div class="dl-icon" style="background:rgba(162,98,219,0.12)">🎶</div>
+          <div class="dl-info">
+            <div class="dl-name">YTMP3.cc</div>
+            <div class="dl-meta">MP3 only · Free</div>
+          </div>
+          <span class="dl-badge dlb-mp3">MP3</span>
+        </a>
+        <a class="dl-btn" href="https://www.ssyoutube.com/watch?v=${ytId}" target="_blank">
+          <div class="dl-icon" style="background:rgba(255,165,0,0.12)">📥</div>
+          <div class="dl-info">
+            <div class="dl-name">SSYouTube</div>
+            <div class="dl-meta">Add 'ss' to YT URL</div>
+          </div>
+          <span class="dl-badge dlb-mp4">MP4</span>
+        </a>
+        <a class="dl-btn" href="https://loader.to/api/button/?url=${encodeURIComponent(ytUrl)}&f=mp3" target="_blank">
+          <div class="dl-icon" style="background:rgba(30,215,96,0.12)">🎵</div>
+          <div class="dl-info">
+            <div class="dl-name">Loader.to</div>
+            <div class="dl-meta">MP3/FLAC/OGG</div>
+          </div>
+          <span class="dl-badge dlb-free">FREE</span>
+        </a>
+      </div>
+      <div class="pc-tip">💡 All download tools are third-party free services. Cobalt.tools is recommended — no ads, clean UI. For bulk downloads use yt-dlp command: <code style="color:var(--teal);font-size:0.65rem">yt-dlp -x --audio-format mp3 "${ytUrl}"</code></div>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+//  UI HELPERS
+// ============================================================
+function toggleCollapse(id) {
+  const el = document.getElementById(id);
+  const arrow = document.getElementById(id+'-arrow');
+  if (!el) return;
+  const isOpen = el.classList.contains('open');
+  el.classList.toggle('open', !isOpen);
+  el.classList.toggle('closed', isOpen);
+  if (arrow) arrow.classList.toggle('open', !isOpen);
+}
+
+function showVlcTip() {
+  const t = document.getElementById('playerTip');
+  if(t) { t.style.borderColor='rgba(255,165,0,0.4)'; t.innerHTML='🔶 <b>VLC:</b> If it doesn\'t open automatically, open VLC → Media → Open Network Stream → paste the YouTube URL.'; }
+}
+function showPotTip() {
+  const t = document.getElementById('playerTip');
+  if(t) { t.style.borderColor='rgba(6,214,160,0.4)'; t.innerHTML='🖥️ <b>PotPlayer:</b> Open PotPlayer → URL (Ctrl+U) → paste YouTube link. Or install via <a href="https://potplayer.daum.net" target="_blank" style="color:var(--teal)">potplayer.daum.net</a>.'; }
+}
+function openWMP(url) {
+  const wmpUrl = `wmplayer:${url}`;
+  window.location.href = wmpUrl;
+  setTimeout(()=>alert('💡 Windows Media Player: If it didn\'t open, paste this URL inside WMP → File → Open URL:\n\n'+url),800);
+}
+
+function setPill(f){document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));const el=document.getElementById('p'+f);if(el)el.classList.add('on');}
+
+function setTab(t){
+  curTab=t;
+  document.querySelectorAll('.stab').forEach(e=>e.classList.remove('on'));
+  document.getElementById('t'+t).classList.add('on');
+  renderCurrent();
+}
+
+function loadF(f){
+  curF=f;
+  setPill(f);
+  renderCurrent();
+}
+
+async function renderCurrent(){
+  if(curTab==='albums') { renderAlbums(ALBUMS); return; }
+  if(curTab==='playlists') { renderAlbums(PLAYLISTS); return; }
+
+  const isAudio = curTab==='audio';
+
+  if(curF==='trending') {
+    // Real YouTube trending for India
+    show('loaderEl');hide('errEl');hide('grid');
+    const live = await ytTrending(24);
+    if (live.length) {
+      renderSongs(live, 'trending', isAudio);
+    } else {
+      renderSongs(SONGS.trending, 'trending', isAudio); // fallback to local
+    }
+  } else {
+    renderSongs(SONGS[curF]||SONGS.trending, curF, isAudio);
+  }
+}
+
+async function renderSongs(songs, label, isAudio=false){
+  show('loaderEl');hide('errEl');hide('grid');
+  const labels={trending:'Trending Now',bollywood:'Bollywood',hollywood:'Hollywood',bhojpuri:'Bhojpuri',punjabi:'Punjabi',devotional:'Devotional',romantic:'Romantic',party:'Party',sad:'Sad Songs',new:'New Releases'};
+  const badges={trending:'HOT',bollywood:'BW',hollywood:'HW',bhojpuri:'BJ',punjabi:'PJ',devotional:'DEV',romantic:'LOVE',party:'PARTY',sad:'MOOD',new:'NEW'};
+  const l=labels[label]||'Songs';
+  const b=badges[label]||'MUSIC';
+  document.getElementById('secTitle').innerHTML=`${isAudio?'🎧 Audio: ':'🎬 '}${l} <span class="sbadge">${b}</span>`;
+
+  // Fetch live metadata for all video IDs in parallel with rendering
+  const ids = songs.map(s=>s.id);
+  ytVideoMeta(ids); // fire and forget; cards upgrade themselves
+
+  show('grid');hide('loaderEl');
+  const g=document.getElementById('grid');
+  g.innerHTML='';
+  songs.forEach(s=>{
+    const cached = _ytMeta[s.id];
+    const thumb = cached?.thumb || s.thumb || `https://img.youtube.com/vi/${s.id}/mqdefault.jpg`;
+    const dur = cached?.durationStr || s.durationStr || '';
+    const notEmbeddable = cached ? !cached.embeddable : false;
+    const c=document.createElement('div');
+    c.className='card';
+    c.dataset.ytid = s.id;
+    c.innerHTML=`
+      <div style="position:relative">
+        <img class="card-img" src="${thumb}" alt="${s.title}" loading="lazy" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+        <div class="card-iph" style="display:none">${s.emoji||'🎵'}</div>
+        ${dur?`<span style="position:absolute;bottom:4px;right:5px;background:rgba(0,0,0,0.75);color:#fff;font-size:0.6rem;padding:1px 4px;border-radius:4px;font-weight:600">${dur}</span>`:''}
+        ${notEmbeddable?`<span style="position:absolute;top:4px;right:5px;background:rgba(255,77,109,0.85);color:#fff;font-size:0.52rem;padding:1px 5px;border-radius:4px;font-weight:700">EXT</span>`:''}
+      </div>
+      <div class="cbadge ${s.badge}">${s.cat}</div>
+      <div class="card-hover">
+        <button class="cbtn cbtn-play" onclick="event.stopPropagation();openSong('${s.id}','${s.title.replace(/'/g,"\\'")}','${s.artist.replace(/'/g,"\\'")}','${s.cat}','${s.year}',${isAudio})">
+          <i class="ti ti-${isAudio?'headphones':'player-play'}"></i> ${isAudio?'Listen':'Watch'}
+        </button>
+        <button class="cbtn cbtn-more" onclick="event.stopPropagation();openYT('${s.id}')">
+          <i class="ti ti-brand-youtube"></i> YouTube
+        </button>
+      </div>
+      <div class="card-body">
+        <div class="card-title" title="${s.title}">${s.title}</div>
+        <div class="card-meta"><span class="card-yr">${s.artist}</span><span class="card-rat">${dur||'♪'}</span></div>
+      </div>`;
+    c.addEventListener('click',()=>openSong(s.id,s.title,s.artist,s.cat,s.year,isAudio));
+    g.appendChild(c);
+
+    // Upgrade card once metadata arrives
+    if (!cached) {
+      ytVideoMeta([s.id]).then(() => {
+        const m = _ytMeta[s.id];
+        if (!m) return;
+        const img = c.querySelector('.card-img');
+        if (img && m.thumb) img.src = m.thumb;
+        // Add/update duration badge
+        let durSpan = c.querySelector('[data-dur]');
+        if (!durSpan && m.durationStr) {
+          durSpan = document.createElement('span');
+          durSpan.dataset.dur = '1';
+          durSpan.style.cssText='position:absolute;bottom:4px;right:5px;background:rgba(0,0,0,0.75);color:#fff;font-size:0.6rem;padding:1px 4px;border-radius:4px;font-weight:600';
+          durSpan.textContent = m.durationStr;
+          const wrap = c.querySelector('.card-img')?.parentElement;
+          if (wrap) wrap.appendChild(durSpan);
+        }
+        // Update card-rat with duration
+        const rat = c.querySelector('.card-rat');
+        if (rat && m.durationStr) rat.textContent = m.durationStr;
+        // Mark non-embeddable
+        if (!m.embeddable) {
+          let extSpan = c.querySelector('[data-ext]');
+          if (!extSpan) {
+            extSpan = document.createElement('span');
+            extSpan.dataset.ext='1';
+            extSpan.style.cssText='position:absolute;top:4px;right:5px;background:rgba(255,77,109,0.85);color:#fff;font-size:0.52rem;padding:1px 5px;border-radius:4px;font-weight:700';
+            extSpan.textContent='EXT';
+            const wrap = c.querySelector('.card-img')?.parentElement;
+            if (wrap) wrap.appendChild(extSpan);
+          }
+        }
+      });
+    }
+  });
+}
+
+function renderAlbums(items){
+  show('loaderEl');hide('errEl');hide('grid');
+  setTimeout(()=>{
+    show('grid');hide('loaderEl');
+    const isPlaylists=curTab==='playlists';
+    document.getElementById('secTitle').innerHTML=`${isPlaylists?'🎶 Playlists':'💿 Albums'} <span class="sbadge">${isPlaylists?'CURATED':'ALBUMS'}</span>`;
+    const g=document.getElementById('grid');
+    g.innerHTML='';
+    items.forEach(s=>{
+      const thumb=s.firstVid?`https://img.youtube.com/vi/${s.firstVid}/mqdefault.jpg`:null;
+      const c=document.createElement('div');
+      c.className='card';
+      c.innerHTML=`
+        ${thumb?`<img class="card-img" src="${thumb}" alt="${s.title}" loading="lazy" onerror="this.style.display='none';this.nextSibling.style.display='flex'"><div class="card-iph" style="display:none">${s.emoji}</div>`:`<div class="card-iph">${s.emoji}</div>`}
+        <div class="cbadge ${s.badge}">${s.cat}</div>
+        <div class="card-hover">
+          <button class="cbtn cbtn-play" onclick="event.stopPropagation();openPlaylist('${s.id}','${s.title.replace(/'/g,"\\'")}','${s.artist.replace(/'/g,"\\'")}','${s.year}')">
+            <i class="ti ti-player-play"></i> Play All
+          </button>
+          <button class="cbtn cbtn-more" onclick="event.stopPropagation();openYTPlaylist('${s.id}')">
+            <i class="ti ti-brand-youtube"></i> YouTube
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-title" title="${s.title}">${s.title}</div>
+          <div class="card-meta"><span class="card-yr">${s.artist}</span><span class="card-rat">💿</span></div>
+        </div>`;
+      c.addEventListener('click',()=>openPlaylist(s.id,s.title,s.artist,s.year));
+      g.appendChild(c);
+    });
+  },350);
+}
+
+// ============================================================
+//  OPEN SONG MODAL — Video OR Audio
+// ============================================================
+async function openSong(id, title, artist, cat, year, isAudio=false){
+  // Reset fallback state for new song
+  _fallbackIdx = 0;
+  _fallbackFired = false;
+  _invIdx = 0;
+  _currentYtId = id;
+  if (_fallbackTimer) { clearTimeout(_fallbackTimer); _fallbackTimer = null; }
+  const overlay=document.getElementById('overlay');
+  const mBody=document.getElementById('mBody');
+  const bkWrap=document.getElementById('mBkWrap');
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+
+  // Show loading state immediately
+  bkWrap.innerHTML=`<div class="mbk-ph">🎵</div><div class="mbk-grad"></div>`;
+  mBody.innerHTML=`<div class="loader"><div class="ldots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><p>Loading…</p></div>`;
+
+  // Fetch API metadata (embeddable, duration, proper thumb)
+  const [meta] = await ytVideoMeta([id]);
+  const thumb = meta?.thumb || `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+  const isEmbeddable = meta ? meta.embeddable : true; // assume true if API fails
+  const dur = meta?.durationStr || '';
+
+  bkWrap.innerHTML=`<img class="mbk" src="${thumb}" alt="${title}" onerror="this.outerHTML='<div class=\\'mbk-ph\\'>🎵</div>'"><div class="mbk-grad"></div>`;
+  const catColors={Bollywood:'var(--rose)',Hollywood:'var(--teal)',Bhojpuri:'var(--gold)',Punjabi:'#a370ff',Devotional:'#ff9a3c',Mix:'var(--rose)',Search:'var(--rose)',Trending:'var(--rose)'};
+  const col=catColors[cat]||'var(--rose)';
+
+  if (isAudio) {
+    // Audio mode: show mini YT embed + load real audio APIs
+    mBody.innerHTML=`
+      <div class="mtitle">${title}</div>
+      <div class="morigin" style="color:${col}">${cat} · ${artist}</div>
+      <div class="mtags">
+        <span class="tag">🎵 ${cat}</span>
+        <span class="tag">📅 ${year}</span>
+        <span class="tag">🎧 Audio</span>
+      </div>
+
+      <div class="msec-title">▶ Streaming Player (YouTube)</div>
+      <div class="player-top-bar"><span>${title}</span><span style="color:var(--muted);font-weight:400;margin:0 0.3rem">·</span><span style="color:${col}">${artist}</span></div>
+      <div class="player-wrap" id="playerWrap_audio">
+        <iframe id="videoPlayer_audio" src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allowfullscreen allow="autoplay;fullscreen" title="${title}" data-ytid="${id}" data-fallback="0"></iframe>
+      </div>
+
+      <div class="msec-title" style="margin-top:1rem">🎧 Audio Sources (JioSaavn · Deezer · Last.fm)</div>
+      <div class="api-status" id="apiStatus">
+        <span class="api-dot checking">JioSaavn</span>
+        <span class="api-dot checking">Deezer</span>
+        <span class="api-dot checking">Last.fm</span>
+      </div>
+      <div class="audio-zone" id="audioZone">
+        <div class="audio-loading">
+          <div class="ldots" style="justify-content:center;margin-bottom:0.5rem"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+          Searching JioSaavn, Deezer, Last.fm…
+        </div>
+      </div>
+
+      ${buildPlayerChooser(id, title, artist)}
+      ${buildDownloadPanel(id, title, artist)}
+
+      <div class="msec-title">🌐 Stream On</div>
+      <div class="src-grid">
+        <a class="src-card" href="https://www.youtube.com/watch?v=${id}" target="_blank">
+          <div class="src-icon" style="background:rgba(255,0,0,0.12)">▶️</div>
+          <div class="src-info"><div class="src-name">YouTube</div><div class="src-meta">Free · HD Video</div></div>
+          <span class="src-badge sb-yt">VIDEO</span>
+        </a>
+        <a class="src-card" href="https://music.youtube.com/watch?v=${id}" target="_blank">
+          <div class="src-icon" style="background:rgba(255,77,109,0.12)">🎵</div>
+          <div class="src-info"><div class="src-name">YT Music</div><div class="src-meta">Audio focus</div></div>
+          <span class="src-badge sb-sc">AUDIO</span>
+        </a>
+        <a class="src-card" href="https://www.jiosaavn.com/search/${encodeURIComponent(title)}" target="_blank">
+          <div class="src-icon" style="background:rgba(255,165,0,0.1)">🎼</div>
+          <div class="src-info"><div class="src-name">JioSaavn</div><div class="src-meta">Free MP3 streaming</div></div>
+          <span class="src-badge sb-jio">MP3</span>
+        </a>
+        <a class="src-card" href="https://www.deezer.com/search/${encodeURIComponent(title+' '+artist)}" target="_blank">
+          <div class="src-icon" style="background:rgba(162,98,219,0.1)">🎧</div>
+          <div class="src-info"><div class="src-name">Deezer</div><div class="src-meta">Free preview</div></div>
+          <span class="src-badge sb-dz">FREE</span>
+        </a>
+        <a class="src-card" href="https://www.last.fm/search?q=${encodeURIComponent(title+' '+artist)}" target="_blank">
+          <div class="src-icon" style="background:rgba(255,77,77,0.1)">📻</div>
+          <div class="src-info"><div class="src-name">Last.fm</div><div class="src-meta">Scrobble · Discover</div></div>
+          <span class="src-badge sb-fm">RADIO</span>
+        </a>
+        <a class="src-card" href="https://open.spotify.com/search/${encodeURIComponent(title+' '+artist)}" target="_blank">
+          <div class="src-icon" style="background:rgba(30,215,96,0.1)">🎧</div>
+          <div class="src-info"><div class="src-name">Spotify</div><div class="src-meta">Search on Spotify</div></div>
+          <span class="src-badge sb-sp">FIND</span>
+        </a>
+      </div>
+      <div class="note-bar">Audio API results may vary · JioSaavn works best for Indian music · All rights belong to respective owners</div>
+    `;
+    // Load audio APIs
+    loadAudioAPIs(title, artist);
+  } else {
+    // Video mode: full YT embed + video source switcher + player chooser + download
+    mBody.innerHTML=`
+      <div class="mtitle">${title}</div>
+      <div class="morigin" style="color:${col}">${cat} · ${artist}</div>
+      <div class="mtags">
+        <span class="tag">🎵 ${cat}</span>
+        <span class="tag">📅 ${year}</span>
+        <span class="tag">🎬 Video</span>
+      </div>
+
+      <div class="msec-title">▶ Now Playing</div>
+      <div class="player-top-bar">
+        <span>${title}</span><span style="color:var(--muted);font-weight:400;margin:0 0.3rem">·</span><span style="color:${col}">${artist}</span>
+        ${dur?`<span style="margin-left:0.5rem;font-size:0.65rem;color:var(--gold)">⏱ ${dur}</span>`:''}
+        <span style="margin-left:auto;display:flex;gap:0.4rem;align-items:center">
+          <span id="srcLabel" style="font-size:0.6rem;color:var(--muted);margin-right:0.2rem">YT</span>
+          <button onclick="switchVideoSrc('${id}','yt')" style="background:rgba(255,77,109,0.2);border:1px solid rgba(255,77,109,0.3);color:var(--rose);border-radius:6px;padding:0.2rem 0.5rem;font-size:0.64rem;cursor:pointer;font-weight:700" title="YouTube">▶ YT</button>
+          <button onclick="switchVideoSrc('${id}','invidious')" style="background:rgba(6,214,160,0.15);border:1px solid rgba(6,214,160,0.3);color:var(--teal);border-radius:6px;padding:0.2rem 0.5rem;font-size:0.64rem;cursor:pointer;font-weight:700" title="Invidious (no tracking)">🔓 Inv</button>
+          <button onclick="switchVideoSrc('${id}','piped')" style="background:rgba(123,47,247,0.15);border:1px solid rgba(123,47,247,0.3);color:#a370ff;border-radius:6px;padding:0.2rem 0.5rem;font-size:0.64rem;cursor:pointer;font-weight:700" title="Piped.video">🚰 Piped</button>
+        </span>
+      </div>
+      ${!isEmbeddable ? `
+      <div style="display:flex;align-items:center;gap:0.6rem;padding:0.65rem 1rem;background:rgba(255,77,109,0.08);border:1px solid rgba(255,77,109,0.3);border-radius:10px;font-size:0.78rem;color:var(--rose);margin-bottom:0.5rem">
+        ⚠️ <strong>Embedding disabled</strong> for this video. Switched to Invidious. Use "Open In" links below to watch on YouTube.
+      </div>
+      ` : ''}
+      <div class="player-wrap" id="playerWrap_video">
+        <iframe id="videoPlayer" src="${isEmbeddable ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}` : getVideoEmbed(id,'invidious')}" allowfullscreen allow="autoplay;fullscreen" title="${title}" data-ytid="${id}" data-fallback="${isEmbeddable?'0':'1'}"></iframe>
+      </div>
+      <div id="playerFallbackBar" style="display:none;align-items:center;gap:0.5rem;padding:0.5rem 0.85rem;background:rgba(255,77,109,0.08);border:1px solid rgba(255,77,109,0.25);border-radius:0 0 10px 10px;font-size:0.73rem;color:var(--rose);margin-top:-0.5rem;margin-bottom:0.75rem">
+        ⚠️ YouTube blocked embedding for this video. Auto-switched to <strong id="fallbackName">Invidious</strong>.
+        <button onclick="switchVideoSrc('${id}','yt')" style="margin-left:auto;background:none;border:1px solid var(--rose);color:var(--rose);border-radius:6px;padding:0.15rem 0.5rem;font-size:0.65rem;cursor:pointer">Try YT again</button>
+      </div>
+
+      ${buildPlayerChooser(id, title, artist)}
+      ${buildDownloadPanel(id, title, artist)}
+
+      <div class="msec-title">🌐 Open In</div>
+      <div class="src-grid">
+        <a class="src-card" href="https://www.youtube.com/watch?v=${id}" target="_blank">
+          <div class="src-icon" style="background:rgba(255,0,0,0.12)">▶️</div>
+          <div class="src-info"><div class="src-name">YouTube</div><div class="src-meta">Full HD · Free</div></div>
+          <span class="src-badge sb-yt">VIDEO</span>
+        </a>
+        <a class="src-card" href="${INVIDIOUS_INSTANCE}/watch?v=${id}" target="_blank">
+          <div class="src-icon" style="background:rgba(6,214,160,0.1)">🔓</div>
+          <div class="src-info"><div class="src-name">Invidious</div><div class="src-meta">No tracking · Open source</div></div>
+          <span class="src-badge sb-pv">PRIV</span>
+        </a>
+        <a class="src-card" href="${PIPED_INSTANCE}/watch?v=${id}" target="_blank">
+          <div class="src-icon" style="background:rgba(123,47,247,0.1)">🚰</div>
+          <div class="src-info"><div class="src-name">Piped.video</div><div class="src-meta">Privacy · Fast</div></div>
+          <span class="src-badge sb-pv">FREE</span>
+        </a>
+        <a class="src-card" href="https://music.youtube.com/watch?v=${id}" target="_blank">
+          <div class="src-icon" style="background:rgba(255,77,109,0.12)">🎵</div>
+          <div class="src-info"><div class="src-name">YouTube Music</div><div class="src-meta">Audio focus</div></div>
+          <span class="src-badge sb-sc">AUDIO</span>
+        </a>
+        <a class="src-card" href="https://www.jiosaavn.com/search/${encodeURIComponent(title)}" target="_blank">
+          <div class="src-icon" style="background:rgba(255,165,0,0.1)">🎼</div>
+          <div class="src-info"><div class="src-name">JioSaavn</div><div class="src-meta">Free MP3</div></div>
+          <span class="src-badge sb-jio">MP3</span>
+        </a>
+        <a class="src-card" href="https://open.spotify.com/search/${encodeURIComponent(title+' '+artist)}" target="_blank">
+          <div class="src-icon" style="background:rgba(30,215,96,0.1)">🎧</div>
+          <div class="src-info"><div class="src-name">Spotify</div><div class="src-meta">Search on Spotify</div></div>
+          <span class="src-badge sb-sp">FIND</span>
+        </a>
+      </div>
+      <div class="note-bar">Streams via YouTube embed · Invidious/Piped as privacy alternatives · Rights belong to respective owners</div>
+    `;
+    // Kick off fallback detection: if API says embeddable, set up timer; otherwise already handled above
+    if (isEmbeddable) {
+      // Attach YT IFrame Player API for reliable error catching (Error 153 etc)
+      setTimeout(()=>attachYTPlayerAPI('videoPlayer'), 1500);
+      setupFallbackTimer(id);
+    }
+  }
+}
+
+// Switch video embed source (manual)
+function switchVideoSrc(ytId, source) {
+  const iframe = document.getElementById('videoPlayer');
+  if (!iframe) return;
+  iframe.src = getVideoEmbed(ytId, source);
+  const lbl = document.getElementById('srcLabel');
+  if (lbl) lbl.textContent = {yt:'YT', invidious:'Inv', piped:'Piped'}[source] || source;
+  // Hide fallback bar on manual switch
+  const bar = document.getElementById('playerFallbackBar');
+  if (bar) bar.style.display = 'none';
+  // Re-attach YT Player API when switching to YouTube
+  if (source === 'yt') setTimeout(()=>attachYTPlayerAPI('videoPlayer'), 1500);
+}
+
+// ============================================================
+//  AUTO-FALLBACK: Robust multi-method error detection
+//  Strategy 1: postMessage from YT iframe API (onError event)
+//  Strategy 2: Thumbnail probe — YT returns a 120×90 grey "no thumbnail"
+//               image for blocked/unavailable videos; we probe this to
+//               detect embed-blocked videos BEFORE showing the player.
+//  Strategy 3: iframe load timeout — if the iframe doesn't fire a valid
+//               playerState within 6s, assume blocked and switch.
+// ============================================================
+const FALLBACK_CHAIN = ['piped', 'invidious', 'invidious', 'invidious'];
+let _fallbackIdx = 0;
+let _currentYtId = null;
+let _fallbackTimer = null;
+let _fallbackFired = false;
+let _invIdx = 0;
+
+// Strategy 1: postMessage (keep as backup)
+window.addEventListener('message', function(e) {
+  try {
+    const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+    if (data && data.event === 'onError') {
+      if ([2, 5, 100, 101, 150, 153].includes(data.info)) autoFallbackVideo();
+    }
+    if (data && data.event === 'infoDelivery' && data.info && [2,5,100,101,150,153].includes(data.info.error)) {
+      autoFallbackVideo();
+    }
+    // If we get a valid playerState (>=0), the video is playing fine — cancel fallback timer
+    if (data && data.event === 'infoDelivery' && data.info && data.info.playerState !== undefined && data.info.playerState >= 0) {
+      if (_fallbackTimer) { clearTimeout(_fallbackTimer); _fallbackTimer = null; }
+    }
+    if (data && data.event === 'onReady') {
+      if (_fallbackTimer) { clearTimeout(_fallbackTimer); _fallbackTimer = null; }
+    }
+  } catch(err) {}
+}, false);
+
+// Strategy 1b: Official YT IFrame Player API for reliable Error 153 / embed-block detection
+let _ytPlayer = null;
+function attachYTPlayerAPI(iframeId) {
+  if (typeof YT === 'undefined' || !YT.Player) return;
+  try {
+    if (_ytPlayer) { try { _ytPlayer.destroy(); } catch(e){} }
+    _ytPlayer = new YT.Player(iframeId, {
+      events: {
+        onReady: () => { if (_fallbackTimer) { clearTimeout(_fallbackTimer); _fallbackTimer = null; } },
+        onStateChange: (e) => { if (e.data >= 0 && _fallbackTimer) { clearTimeout(_fallbackTimer); _fallbackTimer = null; } },
+        onError: (e) => {
+          // Error codes: 2=invalid id, 5=html5 error, 100=not found, 101/150/153=embed blocked
+          if ([2, 5, 100, 101, 150, 153].includes(e.data)) {
+            autoFallbackVideo();
+          }
+        }
+      }
+    });
+  } catch(e) {}
+}
+// Load IFrame API if not already loaded
+if (!window.YT) {
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(s);
+}
+window.onYouTubeIframeAPIReady = function() {
+  // Will be called by YT; attach if a player is open
+  const iframe = document.getElementById('videoPlayer');
+  if (iframe) attachYTPlayerAPI('videoPlayer');
+};
+
+// Strategy 2: Thumbnail probe — detect embed-blocked videos upfront
+// YouTube returns a stock grey thumbnail (120×90 exactly) for blocked/private videos
+function probeVideoEmbeddable(ytId, callback) {
+  const img = new Image();
+  img.onload = function() {
+    // The stock "no thumbnail" image is exactly 120×90
+    const blocked = (img.naturalWidth === 120 && img.naturalHeight === 90);
+    callback(!blocked);
+  };
+  img.onerror = function() { callback(false); };
+  img.src = `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg?_t=${Date.now()}`;
+}
+
+// Strategy 3: Timeout-based fallback
+function setupFallbackTimer(ytId) {
+  if (_fallbackTimer) clearTimeout(_fallbackTimer);
+  _fallbackFired = false;
+  _fallbackTimer = setTimeout(() => {
+    const iframe = document.getElementById('videoPlayer');
+    if (!iframe || !_currentYtId) return;
+    // Only fallback if we're still on YT source (data-fallback=0)
+    if (iframe.getAttribute('data-fallback') === '0') {
+      autoFallbackVideo();
+    }
+  }, 7000);
+}
+
+function autoFallbackVideo() {
+  if (_fallbackFired) return;
+  const iframe = document.getElementById('videoPlayer');
+  const bar = document.getElementById('playerFallbackBar');
+  const nameEl = document.getElementById('fallbackName');
+  if (!iframe || !_currentYtId) return;
+  if (_fallbackTimer) { clearTimeout(_fallbackTimer); _fallbackTimer = null; }
+
+  if (_fallbackIdx < FALLBACK_CHAIN.length) {
+    _fallbackFired = true;
+    const nextSrc = FALLBACK_CHAIN[_fallbackIdx++];
+    // For invidious, rotate to next instance each attempt
+    if (nextSrc === 'invidious') _invIdx++;
+    iframe.src = getVideoEmbed(_currentYtId, nextSrc);
+    iframe.setAttribute('data-fallback', String(_fallbackIdx));
+    const invInst = getInvidiousInstance().replace('https://','');
+    const names = {invidious: `Invidious (${invInst})`, piped:'Piped.video'};
+    if (bar) { bar.style.display = 'flex'; }
+    if (nameEl) nameEl.textContent = names[nextSrc] || nextSrc;
+    const lbl = document.getElementById('srcLabel');
+    if (lbl) lbl.textContent = {invidious:'Inv',piped:'Piped'}[nextSrc] || nextSrc;
+    // Reset fired after a moment so a subsequent error can try next in chain
+    setTimeout(() => { _fallbackFired = false; }, 4000);
+  } else {
+    // All fallbacks exhausted — show a prominent "open in YouTube" prompt
+    const wrap = document.getElementById('playerWrap_video');
+    if (wrap) {
+      wrap.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2.5rem 1.5rem;background:var(--bg3);border-radius:14px;text-align:center">
+        <div style="font-size:2rem">🎬</div>
+        <div style="font-size:0.9rem;color:var(--text);font-weight:600">Embedding blocked by YouTube</div>
+        <div style="font-size:0.78rem;color:var(--muted);max-width:340px;line-height:1.6">This video can't play in an embedded frame. Open it directly in YouTube or use one of the links below.</div>
+        <a href="https://www.youtube.com/watch?v=${_currentYtId}" target="_blank" style="display:inline-flex;align-items:center;gap:0.5rem;background:linear-gradient(135deg,var(--rose),#c2185b);color:#fff;border:none;border-radius:10px;padding:0.7rem 1.5rem;font-size:0.85rem;font-weight:700;text-decoration:none">▶ Open on YouTube</a>
+        <a href="https://piped.video/watch?v=${_currentYtId}" target="_blank" style="font-size:0.75rem;color:var(--teal);text-decoration:none">🚰 Try Piped.video instead</a>
+      </div>`;
+    }
+    if (bar) bar.style.display = 'none';
+  }
+}
+
+// Load audio APIs asynchronously and update the UI
+async function loadAudioAPIs(title, artist) {
+  const query = `${title} ${artist}`;
+  const zone = document.getElementById('audioZone');
+  const statusEl = document.getElementById('apiStatus');
+  if (!zone) return;
+
+  const { results, sources } = await searchAllAudio(query);
+
+  // Update status indicators
+  if (statusEl) {
+    statusEl.innerHTML = `
+      <span class="api-dot ${sources.jio?'ok':'fail'}">JioSaavn</span>
+      <span class="api-dot ${sources.deezer?'ok':'fail'}">Deezer</span>
+      <span class="api-dot ${sources.lastfm?'ok':'fail'}">Last.fm</span>
+    `;
+  }
+
+  if (!results.length) {
+    zone.innerHTML = `<div style="text-align:center;padding:1.5rem;color:var(--muted);font-size:0.82rem">
+      <div style="font-size:1.5rem;margin-bottom:0.4rem">😔</div>
+      No direct audio found via APIs. Use the stream links below or YouTube embed above.
+    </div>`;
+    return;
+  }
+
+  let html = '';
+  results.slice(0,8).forEach((s,i) => {
+    const srcLabel = {jiosaavn:'JioSaavn',deezer:'Deezer 30s',lastfm:'Last.fm'}[s.source] || s.source;
+    const srcClass = {jiosaavn:'jiosaavn',deezer:'deezer',lastfm:'lastfm'}[s.source] || 'yt';
+    const hasAudio = s.url && (s.url.startsWith('http') && !s.url.includes('last.fm'));
+    const dur = s.duration ? `${Math.floor(s.duration/60)}:${String(s.duration%60).padStart(2,'0')}` : '';
+
+    html += `
+    <div class="audio-track${i===0?' playing':''}" onclick="playAudioTrack(this,'${s.url.replace(/'/g,"\\'")}','${(s.title||title).replace(/'/g,"\\'")}')">
+      ${s.image ? `<img class="at-img" src="${s.image}" alt="${s.title}" onerror="this.style.display='none'">` : `<div class="at-img" style="background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1.2rem">🎵</div>`}
+      <div class="at-info">
+        <div class="at-title">${s.title || title}</div>
+        <div class="at-artist">${s.artist || artist}${s.album?' · '+s.album:''}</div>
+      </div>
+      ${dur ? `<span class="at-dur">${dur}</span>` : ''}
+      <span class="at-src ${srcClass}">${srcLabel}</span>
+    </div>
+    ${hasAudio && i===0 ? `<audio id="audioEl" class="mini-audio" controls src="${s.url}" preload="none"></audio>` : ''}
+    `;
+  });
+
+  zone.innerHTML = html;
+}
+
+function playAudioTrack(el, url, title) {
+  document.querySelectorAll('.audio-track').forEach(t=>t.classList.remove('playing'));
+  el.classList.add('playing');
+  let audio = document.getElementById('audioEl');
+  if (!audio) {
+    audio = document.createElement('audio');
+    audio.id = 'audioEl';
+    audio.className = 'mini-audio';
+    audio.controls = true;
+    el.parentNode.insertBefore(audio, el.nextSibling);
+  }
+  if (url && url.startsWith('http') && !url.includes('last.fm')) {
+    audio.src = url;
+    audio.play().catch(()=>{});
+  } else if (url && url.includes('last.fm')) {
+    window.open(url, '_blank');
+  }
+}
+
+async function openPlaylist(id, title, artist, year){
+  const overlay=document.getElementById('overlay');
+  const mBody=document.getElementById('mBody');
+  const bkWrap=document.getElementById('mBkWrap');
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+  bkWrap.innerHTML=`<div class="mbk-ph">💿</div><div class="mbk-grad"></div>`;
+  mBody.innerHTML=`
+    <div class="mtitle">${title}</div>
+    <div class="morigin">🎶 ${artist} · ${year}</div>
+    <div class="mtags"><span class="tag">💿 Full Playlist</span><span class="tag">📅 ${year}</span></div>
+    <div class="msec-title" style="margin-bottom:0.7rem">▶ Now Playing</div>
+    <div class="player-top-bar"><span>${title}</span><span style="color:var(--rose)">${artist}</span></div>
+    <div class="player-wrap">
+      <iframe src="https://www.youtube.com/embed/videoseries?list=${id}&autoplay=1" allowfullscreen allow="autoplay;fullscreen" title="${title}"></iframe>
+    </div>
+    <div class="btn-row" style="margin-top:1rem">
+      <a class="btn btn-primary" href="https://www.youtube.com/playlist?list=${id}" target="_blank"><i class="ti ti-brand-youtube"></i> Open on YouTube</a>
+      <a class="btn btn-ghost" href="https://music.youtube.com/playlist?list=${id}" target="_blank"><i class="ti ti-headphones"></i> YouTube Music</a>
+    </div>
+    <div class="msec-title" style="margin-top:1.25rem">🎵 Tracks in this Playlist</div>
+    <div id="playlistTracksZone">
+      <div class="ldots" style="margin:1rem 0;justify-content:center"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+    <div class="note-bar">Playlist via YouTube · Free streaming · All rights belong to respective owners</div>
+  `;
+
+  // Fetch actual playlist tracks from API
+  const tracks = await ytPlaylistItems(id, 25);
+  const zone = document.getElementById('playlistTracksZone');
+  if (!zone) return;
+  if (!tracks.length) {
+    zone.innerHTML = `<div style="color:var(--muted);font-size:0.82rem;padding:0.75rem 0">Couldn't load track list — open on YouTube to see all songs.</div>`;
+    return;
+  }
+  // Fetch durations for tracks
+  const tIds = tracks.map(t=>t.id).filter(Boolean);
+  ytVideoMeta(tIds); // background
+  zone.innerHTML = `<div class="playlist">${tracks.map((t,i)=>`
+    <div class="pl-item${i===0?' playing':''}" onclick="openSong('${t.id}','${t.title.replace(/'/g,"\\'").replace(/"/g,'&quot;')}','${(t.artist||artist).replace(/'/g,"\\'").replace(/"/g,'&quot;')}','Mix','${year}',false)">
+      <span class="pl-num">${i+1}</span>
+      ${t.thumb?`<img class="pl-thumb" src="${t.thumb}" alt="${t.title}" onerror="this.style.display='none'">`:`<div class="pl-thumb" style="background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:1rem">🎵</div>`}
+      <div class="pl-info">
+        <div class="pl-track">${t.title}</div>
+        <div class="pl-artist">${t.artist||artist}</div>
+      </div>
+      <span style="font-size:0.65rem;color:var(--muted)" id="plDur_${t.id}">${_ytMeta[t.id]?.durationStr||''}</span>
+    </div>
+  `).join('')}</div>`;
+
+  // Update durations after meta loads
+  ytVideoMeta(tIds).then(()=>{
+    tIds.forEach(vid=>{
+      const el = document.getElementById(`plDur_${vid}`);
+      if(el && _ytMeta[vid]?.durationStr) el.textContent = _ytMeta[vid].durationStr;
+    });
+  });
+}
+
+function openYT(id){window.open(`https://www.youtube.com/watch?v=${id}`,'_blank');}
+function openYTPlaylist(id){window.open(`https://www.youtube.com/playlist?list=${id}`,'_blank');}
+
+async function doSearch(q){
+  if(!q?.trim())return;
+  show('loaderEl');hide('errEl');hide('grid');
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));
+  document.getElementById('secTitle').innerHTML=`Results for "<em>${q}</em>" <span class="sbadge">LIVE SEARCH</span>`;
+
+  // Run local + live YouTube search in parallel
+  const all=[...Object.values(SONGS).flat(),...ALBUMS,...PLAYLISTS];
+  const qq=q.toLowerCase();
+  const seen=new Set();
+  const localResults=all.filter(s=>{
+    const key=s.id+s.title;
+    if(seen.has(key))return false; seen.add(key);
+    return s.title.toLowerCase().includes(qq)||s.artist.toLowerCase().includes(qq)||s.cat.toLowerCase().includes(qq);
+  });
+
+  // YouTube live search
+  const liveResults = await ytSearch(q, 18);
+
+  // Merge: local first, then live (dedup by id)
+  const merged = [...localResults];
+  const localIds = new Set(localResults.map(s=>s.id));
+  liveResults.forEach(s=>{ if(!localIds.has(s.id)) merged.push(s); });
+
+  show('grid');hide('loaderEl');
+  const g=document.getElementById('grid');
+  g.innerHTML='';
+
+  if(!merged.length){
+    g.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--muted)">
+      <div style="font-size:2rem;margin-bottom:0.75rem">🔍</div>
+      <div style="margin-bottom:1rem">No results found. Try a different query.</div>
+    </div>`;
+    return;
+  }
+
+  merged.forEach(s=>{
+    const isPlaylist=s.type==='playlist';
+    const thumb = s.thumb || (isPlaylist ? null : `https://img.youtube.com/vi/${s.id}/mqdefault.jpg`);
+    const dur = s.durationStr || _ytMeta[s.id]?.durationStr || '';
+    const c=document.createElement('div');
+    c.className='card';
+    c.innerHTML=`
+      <div style="position:relative">
+        ${thumb?`<img class="card-img" src="${thumb}" alt="${s.title}" loading="lazy" onerror="this.style.display='none';this.nextSibling.style.display='flex'"><div class="card-iph" style="display:none">${s.emoji||'🎵'}</div>`:`<div class="card-iph">${s.emoji||'🎵'}</div>`}
+        ${dur?`<span style="position:absolute;bottom:4px;right:5px;background:rgba(0,0,0,0.75);color:#fff;font-size:0.6rem;padding:1px 4px;border-radius:4px;font-weight:600">${dur}</span>`:''}
+      </div>
+      <div class="cbadge ${s.badge||'cb-bw'}">${s.cat||'YT'}</div>
+      <div class="card-hover">
+        <button class="cbtn cbtn-play" onclick="event.stopPropagation();${isPlaylist?`openPlaylist('${s.id}','${s.title.replace(/'/g,"\\'")}','${s.artist.replace(/'/g,"\\'")}','${s.year}')`:`openSong('${s.id}','${s.title.replace(/'/g,"\\'")}','${s.artist.replace(/'/g,"\\'")}','${s.cat||'Search'}','${s.year}',false)`}">
+          <i class="ti ti-player-play"></i> Play
+        </button>
+      </div>
+      <div class="card-body">
+        <div class="card-title" title="${s.title}">${s.title}</div>
+        <div class="card-meta"><span class="card-yr">${s.artist}</span><span class="card-rat">${dur||'♪'}</span></div>
+      </div>`;
+    c.addEventListener('click',()=>isPlaylist?openPlaylist(s.id,s.title,s.artist,s.year):openSong(s.id,s.title,s.artist,s.cat||'Search',s.year,false));
+    g.appendChild(c);
+  });
+
+  // Fetch metadata for live results (duration badges, embeddable check)
+  const liveIds = liveResults.map(r=>r.id);
+  if(liveIds.length) {
+    ytVideoMeta(liveIds).then(()=>{
+      g.querySelectorAll('.card[data-ytid]').forEach(card=>{
+        const m = _ytMeta[card.dataset.ytid];
+        if(!m) return;
+        const img = card.querySelector('.card-img');
+        if(img && m.thumb) img.src = m.thumb;
+        const rat = card.querySelector('.card-rat');
+        if(rat && m.durationStr) rat.textContent = m.durationStr;
+      });
+    });
+  }
+}
+
+function closeModal(){document.getElementById('overlay').classList.remove('open');document.body.style.overflow='';}
+function outsideClose(e){if(e.target.id==='overlay')closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.getElementById('hdrQ').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch(this.value);});
+
+function show(id){const el=document.getElementById(id);if(el)el.style.display='';}
+function hide(id){const el=document.getElementById(id);if(el)el.style.display='none';}
+
+// ============================================================
+//  FEATURED BANNER — picks a highlighted song and shows hero card
+// ============================================================
+const FEATURED_SONGS = [
+  {id:'JfkZ3g6-MkY',title:'Kesariya',artist:'Arijit Singh',cat:'Bollywood',year:'2022',tag:'SONG OF THE YEAR'},
+  {id:'s36F_7pMXQI',title:'Chaleya',artist:'Arijit Singh & Shilpa Rao',cat:'Bollywood',year:'2023',tag:'TRENDING NOW'},
+  {id:'vGCblbWsiEs',title:'Raataan Lambiyan',artist:'Jubin Nautiyal, Asees Kaur',cat:'Bollywood',year:'2021',tag:'BLOCKBUSTER'},
+  {id:'_dK2tDK9grQ',title:'Blinding Lights',artist:'The Weeknd',cat:'Hollywood',year:'2019',tag:'GLOBAL HIT'},
+  {id:'bdoSJBklx8c',title:'Brown Munde',artist:'AP Dhillon',cat:'Punjabi',year:'2020',tag:'VIRAL'},
+];
+
+function renderFeatured() {
+  const banner = document.getElementById('featuredBanner');
+  if (!banner) return;
+  const pick = FEATURED_SONGS[Math.floor(Math.random() * FEATURED_SONGS.length)];
+  const thumb = `https://img.youtube.com/vi/${pick.id}/maxresdefault.jpg`;
+  banner.style.display = 'block';
+  banner.innerHTML = `
+    <div class="featured-banner" onclick="openSong('${pick.id}','${pick.title.replace(/'/g,"\\'")}','${pick.artist.replace(/'/g,"\\'")}','${pick.cat}','${pick.year}',false)">
+      <img class="featured-bg" src="${thumb}" alt="${pick.title}" onerror="this.src='https://img.youtube.com/vi/${pick.id}/mqdefault.jpg'">
+      <div class="featured-grad"></div>
+      <div class="featured-body">
+        <div class="featured-eyebrow">Featured Pick</div>
+        <div class="featured-title">${pick.title}</div>
+        <div class="featured-artist">${pick.artist} · ${pick.cat} · ${pick.year}</div>
+        <div class="featured-btns">
+          <button class="featured-play" onclick="event.stopPropagation();openSong('${pick.id}','${pick.title.replace(/'/g,"\\'")}','${pick.artist.replace(/'/g,"\\'")}','${pick.cat}','${pick.year}',false)">
+            <i class="ti ti-player-play-filled"></i> Play Now
+          </button>
+          <button class="featured-more" onclick="event.stopPropagation();window.open('https://www.youtube.com/watch?v=${pick.id}','_blank')">
+            <i class="ti ti-brand-youtube"></i> YouTube
+          </button>
+        </div>
+      </div>
+      <div class="featured-badge">${pick.tag}</div>
+    </div>
+  `;
+}
+
+// ============================================================
+//  RECENTLY PLAYED — localStorage-backed history
+// ============================================================
+const RP_KEY = 'cz_recent_v1';
+const RP_MAX = 10;
+
+function getRecent() {
+  try { return JSON.parse(localStorage.getItem(RP_KEY) || '[]'); } catch(e) { return []; }
+}
+function saveRecent(list) {
+  try { localStorage.setItem(RP_KEY, JSON.stringify(list)); } catch(e) {}
+}
+function addToRecent(s) {
+  let list = getRecent().filter(r => r.id !== s.id);
+  list.unshift(s);
+  if (list.length > RP_MAX) list = list.slice(0, RP_MAX);
+  saveRecent(list);
+  renderRecentlyPlayed();
+}
+function clearRecent() {
+  saveRecent([]);
+  renderRecentlyPlayed();
+}
+function renderRecentlyPlayed() {
+  const sec = document.getElementById('recentlySection');
+  const row = document.getElementById('recentlyRow');
+  if (!sec || !row) return;
+  const list = getRecent();
+  if (!list.length) { sec.style.display = 'none'; return; }
+  sec.style.display = 'block';
+  row.innerHTML = list.map(s => `
+    <div class="rp-chip" onclick="openSong('${s.id}','${s.title.replace(/'/g,"\\'")}','${s.artist.replace(/'/g,"\\'")}','${s.cat}','${s.year}',false)">
+      <img class="rp-img" src="https://img.youtube.com/vi/${s.id}/mqdefault.jpg" alt="${s.title}" onerror="this.style.background='var(--bg3)'">
+      <div class="rp-info">
+        <span class="rp-title">${s.title}</span>
+        <span class="rp-artist">${s.artist}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+//  MORE TO EXPLORE — cross-genre suggestions below main grid
+// ============================================================
+function renderMoreSection(currentCat) {
+  const sec = document.getElementById('moreSection');
+  const g = document.getElementById('moreGrid');
+  if (!sec || !g || curTab !== 'videos') { if(sec) sec.style.display='none'; return; }
+  // Pick songs from different categories
+  const allCats = Object.keys(SONGS).filter(k => k !== curF);
+  const picks = [];
+  const seen = new Set();
+  allCats.forEach(cat => {
+    const songs = SONGS[cat] || [];
+    for (const s of songs) {
+      if (!seen.has(s.id) && picks.length < 8) {
+        seen.add(s.id);
+        picks.push(s);
+      }
+    }
+  });
+  if (!picks.length) { sec.style.display='none'; return; }
+  sec.style.display = 'block';
+  g.innerHTML = '';
+  picks.slice(0,8).forEach(s => {
+    const thumb = `https://img.youtube.com/vi/${s.id}/mqdefault.jpg`;
+    const c = document.createElement('div');
+    c.className = 'card';
+    c.innerHTML = `
+      <img class="card-img" src="${thumb}" alt="${s.title}" loading="lazy" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+      <div class="card-iph" style="display:none">${s.emoji}</div>
+      <div class="cbadge ${s.badge}">${s.cat}</div>
+      <div class="card-hover">
+        <button class="cbtn cbtn-play" onclick="event.stopPropagation();openSong('${s.id}','${s.title.replace(/'/g,"\\'")}','${s.artist.replace(/'/g,"\\'")}','${s.cat}','${s.year}',false)">
+          <i class="ti ti-player-play"></i> Play
+        </button>
+      </div>
+      <div class="card-body">
+        <div class="card-title" title="${s.title}">${s.title}</div>
+        <div class="card-meta"><span class="card-yr">${s.artist}</span><span class="card-rat">♪</span></div>
+      </div>`;
+    c.addEventListener('click', () => openSong(s.id,s.title,s.artist,s.cat,s.year,false));
+    g.appendChild(c);
+  });
+}
+
+// Patch openSong to also track recently played
+const _openSongOrig = openSong;
+openSong = function(id, title, artist, cat, year, isAudio=false) {
+  addToRecent({id, title, artist, cat, year});
+  return _openSongOrig(id, title, artist, cat, year, isAudio);
+};
+
+// Patch renderSongs to also render More section
+const _renderSongsOrig = renderSongs;
+renderSongs = function(songs, label, isAudio=false) {
+  _renderSongsOrig(songs, label, isAudio);
+  setTimeout(() => renderMoreSection(label), 400);
+};
+
+// Init
+loadF('trending');
+renderFeatured();
+renderRecentlyPlayed();
+</script>
+</body>
+</html>
